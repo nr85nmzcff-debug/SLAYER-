@@ -18,7 +18,7 @@
  --line:rgba(166, 61, 61, .3); 
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,sans-serif; position: relative;}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,sans-serif; position: relative; overflow-x: hidden;}
 button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
 
@@ -146,11 +146,31 @@ header{
 .modal-contact{display:block;text-align:center;text-decoration:none;background:var(--red);color:#08090a;padding:15px;margin-top:15px;font-size:11px;font-weight:800;letter-spacing:2px; transition: 0.3s;}
 .modal-contact:hover { background: var(--white); }
 
-/* --- БЛОК С ВОЛКОМ И 3D ФИГУРАМИ --- */
+/* --- БЛОК С КАРТИНКОЙ И 3D ФИГУРАМИ --- */
 .space-section { padding: 80px 20px; display: flex; flex-direction: column; align-items: center; border-top: 1px solid var(--line); background: #0a0808;}
-.wolf-showcase { width: 100%; max-width: 400px; position: relative; margin-bottom: 50px; border: 1px solid var(--red-dark); padding: 5px; box-shadow: 0 0 30px var(--red-glow);}
-.wolf-showcase img { width: 100%; display: block; filter: grayscale(100%) contrast(120%) sepia(20%) hue-rotate(-30deg); opacity: 0.9; }
-.wolf-showcase::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent 50%, #0a0808 100%); pointer-events: none; }
+
+/* ИСПРАВЛЕННЫЙ БЛОК С КАРТИНКОЙ */
+.photo-shop {
+    width: 100%;
+    max-width: 500px; /* Ограничиваем максимальную ширину */
+    margin: 0 auto 50px;
+    border: 1px solid var(--red-dark);
+    padding: 5px;
+    box-shadow: 0 0 30px var(--red-glow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
+    overflow: hidden; /* Скрываем все, что выходит за пределы */
+}
+.photo-shop img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(120%) sepia(20%) hue-rotate(-30deg);
+    opacity: 0.9;
+}
 
 .object-scene{width:180px;height:180px;margin:0 auto;perspective:800px; position: relative; z-index: 2;}
 .object-3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:rotateObject 20s linear infinite}
@@ -267,14 +287,14 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  </section>
 </main>
 
-<!-- ВОЛК И ГЕОМЕТРИЯ -->
+<!-- БЛОК С КАРТИНКОЙ И ГЕОМЕТРИЕЙ -->
 <section class="space-section">
  <div class="section-heading" style="text-align:center; width:100%;">
   <small>SLAYER SHOP</small>
   <h2>OUR SPACE</h2>
  </div>
  
- <div class="Photo shop">
+ <div class="photo-shop">
     <img src="IMG_7809.jpeg" alt="shop">
  </div>
 
@@ -324,10 +344,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 </div>
 
 <script>
-
-/* =====================================================
-   КАТАЛОГ (ОБНОВЛЕНА ЦЕНА KY19382 + ДОБАВЛЕН СЕВЕЛАМЕР)
-===================================================== */
 
 function P(name,image,description,volume,price){
  return {name,image,description,volumes:[{volume,price}]};
