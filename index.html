@@ -275,7 +275,7 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  </div>
  
  <div class="Photo shop">
-    <img src="IMG_7735.jpeg" alt="shop">
+    <img src="IMG_7809.jpeg" alt="shop">
  </div>
 
  <div class="object-scene">
@@ -326,7 +326,7 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 <script>
 
 /* =====================================================
-   КАТАЛОГ (ОБНОВЛЕНА ЦЕНА KY19382)
+   КАТАЛОГ (ОБНОВЛЕНА ЦЕНА KY19382 + ДОБАВЛЕН СЕВЕЛАМЕР)
 ===================================================== */
 
 function P(name,image,description,volume,price){
@@ -357,7 +357,8 @@ const category2 = {
   P("anastrazole","","Ингибитор ароматазы.","80pills","2500₽"),
   P("letrozope","","Мощный ингибитор ароматазы.","40pills","3000₽"),
   P("examestane","","Стероидный ингибитор ароматазы.","40pills","3000₽"),
-  P("minoxidil","","Пероральный вазодилататор.","100pills","2000₽")
+  P("minoxidil","","Пероральный вазодилататор.","100pills","2000₽"),
+  P("sevelamer","","Фосфат-биндер.","100pills","8000₽")
  ]
 };
 
@@ -458,8 +459,7 @@ const category5 = {
   P("minoxidil whey","","Сыворотка для волос.","30ml","2000₽"),
   P("ru58841 whey","","Сыворотка для волос.","30ml","2000₽"),
   P("pp405 whey","","Сыворотка для волос.","30ml","2000₽"),
-  P("jw0061","","Сыворотка для волос.","30ml","2000₽"),
-  
+  P("jw0061","","Сыворотка для волос.","30ml","2000₽")
  ]
 };
 
@@ -586,7 +586,6 @@ function showProducts(products,title,from){
   name.className="product-name";
   name.textContent=product.name;
   
-  // Добавляем превью, чтобы карточка не была пустой
   const preview = document.createElement("span");
   preview.className = "product-preview";
   preview.textContent = "Нажмите для подробностей →";
