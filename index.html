@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -74,11 +73,6 @@ button{font:inherit;cursor:pointer}
 
 .primary-btn{padding:16px 55px;border:1px solid var(--red);background:var(--red);color:#08090a;font-weight:800;letter-spacing:3px; transition: 0.3s; position: relative; z-index: 10; width: 100%; max-width: 250px; text-align: center; text-decoration: none; display: inline-block;}
 .primary-btn:hover{background:transparent;color:var(--white); box-shadow: 0 0 20px var(--red-glow);}
-
-.support-btn{padding:14px 55px;border:1px solid var(--line);background:transparent;color:#92999f;font-weight:800;letter-spacing:2px; transition: 0.3s; position: relative; z-index: 10; width: 100%; max-width: 250px; text-align: center; text-decoration: none; display: inline-block;}
-.support-btn:hover{border-color:var(--red); color:var(--white);}
-
-.support-note{font-size: 11px; color: #92999f; margin-top: 15px; letter-spacing: 1px; text-align: center; opacity: 0.7;}
 
 /* --- МАГАЗИН --- */
 #store{min-height:100vh}
@@ -208,6 +202,38 @@ header{
 .about h2{font:30px Oswald; color: var(--red); margin-bottom: 15px;}
 .about p{max-width:600px;margin:auto;color:#d5d9dc;font-size:13px;line-height:2.2;white-space:pre-wrap; letter-spacing: 0.5px;}
 .about p strong { color: var(--white); font-weight: 800;}
+
+/* --- БЛОК SUPPORT --- */
+.support-section {
+    padding: 40px 20px;
+    text-align: center;
+    background: #0a0808;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.support-desc {
+    font-size: 13px;
+    color: #a5abb0;
+    max-width: 500px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+}
+.support-btn-main {
+    display: inline-block;
+    padding: 16px 55px;
+    border: 1px solid var(--red);
+    background: transparent;
+    color: var(--white);
+    font-weight: 800;
+    letter-spacing: 3px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+.support-btn-main:hover {
+    background: var(--red);
+    box-shadow: 0 0 20px var(--red-glow);
+}
+
 footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var(--red);font-size:10px;letter-spacing:1px}
 
 @media(max-width:700px){
@@ -255,8 +281,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
   
   <div class="intro-buttons">
       <button class="primary-btn" onclick="enterShop()">SHOP</button>
-      <a href="https://t.me/sorrowmachine" target="_blank" class="support-btn">SUPPORT</a>
-      <div class="support-note">По всем вопросам и поддержке писать в Telegram</div>
   </div>
  </div>
 </div>
@@ -303,6 +327,14 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
   <div class="products-grid" id="productsGrid"></div>
  </section>
 </main>
+
+<!-- БЛОК ПОДДЕРЖКИ -->
+<section class="support-section">
+    <div class="support-desc">
+        Если у вас возникли вопросы по товарам, доставке или оплате, или вам нужна помощь с выбором — наша служба поддержки всегда на связи. Мы отвечаем быстро и помогаем разобраться в любых деталях.
+    </div>
+    <a href="https://t.me/sorrowmachine" target="_blank" class="support-btn-main">SUPPORT</a>
+</section>
 
 <!-- ВОЛК И ГЕОМЕТРИЯ -->
 <section class="space-section">
@@ -389,7 +421,10 @@ const category1 = {
 const category2 = {
  name:"DRUG",
  products:[
-  P("Anastrozole","","Ингибитор ароматазы. Блокирует превращение тестостерона в эстроген, чтобы тот не закрывал зоны роста раньше времени.", "80pills","3000₽"),
+  {name:"Anastrozole", image:"", description:"Ингибитор ароматазы. Блокирует превращение тестостерона в эстроген, чтобы тот не закрывал зоны роста раньше времени.", volumes:[
+      {volume:"80pills", price:"3000₽"},
+      {volume:"180pills", price:"8000₽"}
+  ]},
   P("Letrozole","","Мощный ингибитор ароматазы. Используется для жесткого контроля эстрогена на курсе, чтобы держать зоны роста открытыми.", "40pills","3000₽"),
   P("Exemestane","","Стероидный ингибитор ароматазы. Необратимо убивает фермент ароматазу, снижая уровень эстрогена и предотвращая гинекомастию.", "40pills","3000₽"),
   P("Minoxidil","","Пероральный вазодилататор. Системное расширение сосудов улучшает питание фолликулов, что используют для густоты волос и бороды.", "100pills","2000₽"),
@@ -489,7 +524,7 @@ const category5 = {
   },
   P("Bacteriostatic Water","","Бактериостатическая вода. Стерильная среда для разведения пептидов, сохраняющая их активность.", "30ml","2500₽"),
   P("Azelaic Gel","","Гель для кожи. Убирает покраснения, борется с акне и выравнивает тон лица.", "20%","2000₽"),
-  P("Hydrocortisone","","Крем с гидрокортизоном.помогает уменьшить нос с помощью уменьшения сосудов.", "4%","1500₽"),
+  P("Hydrocortisone","","Крем с гидрокортизоном. Быстро снимает воспаление и зуд, помогает заживать раздражениям.", "4%","1500₽"),
   P("Инсулиновые шприцы","","Стерильные шприцы. Нужны для точного введения пептидов и инъекционных препаратов.", "100pcs","2500₽"),
   P("Minoxidil Whey","","Сыворотка для волос. Местное расширение сосудов для стимуляции роста волос и густоты.", "30ml","2000₽"),
   P("RU58841 Whey","","Сыворотка для волос. Локальный антиандроген, блокирующий DHT в коже головы для остановки выпадения.", "30ml","2000₽"),
@@ -749,4 +784,3 @@ document.addEventListener("keydown",function(event){
 </script>
 </body>
 </html>
-```
