@@ -157,14 +157,33 @@ header{
 .modal-contact{display:block;text-align:center;text-decoration:none;background:var(--red);color:#08090a;padding:15px;margin-top:15px;font-size:11px;font-weight:800;letter-spacing:2px; transition: 0.3s;}
 .modal-contact:hover { background: var(--white); }
 
-/* --- БЛОК С 3D МОДЕЛЬЮ --- */
+/* --- БЛОК С ВОЛКОМ И 3D ФИГУРАМИ --- */
 .space-section { padding: 80px 20px; display: flex; flex-direction: column; align-items: center; border-top: 1px solid var(--line); background: #0a0808;}
+.photo-shop {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    border: 1px solid var(--red-dark);
+    padding: 5px;
+    box-shadow: 0 0 30px var(--red-glow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
+    overflow: hidden;
+}
+.photo-shop img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
 
 #canvas-container {
     width: 100%;
-    height: 500px;
+    height: 350px; /* Уменьшена высота, чтобы не было гигантской пустоты */
     position: relative;
-    max-width: 800px;
+    max-width: 600px; /* Ограничена ширина */
     margin: 0 auto;
     cursor: grab;
 }
@@ -221,7 +240,7 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  .product-name{font-size:16px; min-height: 40px;}
  .hero{padding:65px 20px 50px}
  .modal-content{padding:20px}
- #canvas-container { height: 400px; }
+ #canvas-container { height: 300px; }
 }
 </style>
 
@@ -237,7 +256,7 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 
 <body>
 
-<!-- ВОТ ТУТ ТВОЙ ФАЙЛ. ОН ЛЕЖИТ РЯДОМ С INDEX.HTML В КОРНЕ -->
+<!-- МУЗЫКА -->
 <audio id="bg-music" loop>
     <source src="phonk.mp3" type="audio/mpeg">
 </audio>
@@ -309,13 +328,19 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  </section>
 </main>
 
-<!-- 3D МОДЕЛЬ -->
+<!-- ВОЛК И 3D МОДЕЛЬ -->
 <section class="space-section">
  <div class="section-heading" style="text-align:center; width:100%;">
   <small>SLAYER SHOP</small>
   <h2>OUR SPACE</h2>
  </div>
  
+ <!-- Возвращена картинка волка -->
+ <div class="photo-shop">
+    <img src="IMG_7809.jpeg" alt="shop">
+ </div>
+
+ <!-- 3D-модель снизу -->
  <div id="canvas-container"></div>
 </section>
 
@@ -509,7 +534,6 @@ let currentVolume=0;
 let previousScreen="category";
 
 function enterShop(){
- // Включаем музыку при клике
  const audio = document.getElementById('bg-music');
  if (audio) {
      audio.volume = 0.5;
@@ -771,7 +795,9 @@ window.init3D = function() {
     scene.background = null; 
 
     const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, 2.5, 12);
+    // Камера настроена так, чтобы видеть всю коробку и блистеры
+    camera.position.set(0, 4, 10);
+    camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
