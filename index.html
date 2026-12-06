@@ -1,6 +1,6 @@
-```html
+
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,7 +23,6 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,sans-s
 button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
 
-/* --- ГЛАВНЫЙ ЭКРАН --- */
 .intro{
  position:fixed;inset:0;z-index:1000;
  display:flex;align-items:center;justify-content:center;
@@ -35,7 +34,44 @@ button{font:inherit;cursor:pointer}
 .intro-logo span{color:var(--red)}
 .intro-subtitle{font-size:12px;letter-spacing:4px;color:var(--red);margin-top:12px;font-weight:700}
 
-/* Анимация глаза/луны */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--red-dark);
+  margin-bottom: 22px;
+  background: rgba(0,0,0,0.4);
+}
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: #aab0b5;
+  padding: 9px 22px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .25s;
+  font-weight: 700;
+}
+.lang-switch button.active {
+  background: var(--red);
+  color: #08090a;
+}
+.lang-switch button + button {
+  border-left: 1px solid var(--red-dark);
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.header-lang-switch {
+  margin: 0;
+  border-color: var(--red-dark);
+}
+.header-lang-switch button {
+  padding: 8px 14px;
+  font-size: 10px;
+}
+
 .eye-container {
   width: 140px; height: 140px; margin: 40px auto 20px;
   position: relative; display: flex; align-items: center; justify-content: center;
@@ -75,7 +111,6 @@ button{font:inherit;cursor:pointer}
 .primary-btn{padding:16px 55px;border:1px solid var(--red);background:var(--red);color:#08090a;font-weight:800;letter-spacing:3px; transition: 0.3s; position: relative; z-index: 10; width: 100%; max-width: 250px; text-align: center; text-decoration: none; display: inline-block;}
 .primary-btn:hover{background:transparent;color:var(--white); box-shadow: 0 0 20px var(--red-glow);}
 
-/* --- МАГАЗИН --- */
 #store{min-height:100vh}
 header{
  height:76px;padding:0 7%;display:flex;align-items:center;
@@ -119,7 +154,6 @@ header{
 .back-btn{padding:11px 17px;background:transparent;border:1px solid var(--red-dark);color:var(--red);font-size:11px;letter-spacing:1px;margin-bottom:25px; transition: 0.3s;}
 .back-btn:hover { background: var(--red); color: #08090a; }
 
-/* --- КАРТОЧКИ С ШЕРСТЬЮ --- */
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .product-card{
     padding:16px; background:var(--panel); border:1px solid var(--line);
@@ -139,6 +173,8 @@ header{
 .product-open{display:block;width:100%;padding:0;border:0;background:none;color:white;text-align:left; flex-grow: 1; z-index: 2;}
 .product-name{display:block;padding:5px 0 10px;font:19px Oswald; min-height: 50px;}
 .product-preview { font-size: 11px; color: #858d94; margin-bottom: 15px; z-index: 2; display: block;}
+.product-payment { font-size: 10px; color: #a63d3d; margin: 8px 0 4px; letter-spacing: 1px; z-index: 2; display: block; text-transform: uppercase; font-weight: 700; border-top: 1px dashed rgba(166,61,61,.3); padding-top: 8px;}
+.product-delivery { font-size: 10px; color: #a63d3d; margin: 0 0 12px; letter-spacing: 1px; z-index: 2; display: block; text-transform: uppercase; font-weight: 700;}
 .product-contact{display:block;text-align:center;text-decoration:none;border:1px solid var(--red-dark);color:var(--white);padding:11px 4px;margin-top:15px;font-size:10px;letter-spacing:1px; transition: 0.3s; z-index: 2;}
 .product-contact:hover{background:var(--red);color:#08090a;}
 
@@ -154,10 +190,11 @@ header{
 .choice-btn{padding:11px 16px;background:#1c2226;border:1px solid #485159;color:#e0e3e5;font-size:12px; transition: 0.2s;}
 .choice-btn.active,.choice-btn:hover{background:var(--red);color:#08090a;border-color:var(--red);}
 .price-display{font:27px Oswald;margin:25px 0 15px; color: var(--white);}
+.modal-payment { font-size: 11px; color: #a63d3d; letter-spacing: 1.5px; margin: 0 0 4px; text-transform: uppercase; font-weight: 700; border-top: 1px dashed rgba(166,61,61,.3); padding-top: 12px;}
+.modal-delivery { font-size: 11px; color: #a63d3d; letter-spacing: 1.5px; margin: 0 0 15px; text-transform: uppercase; font-weight: 700;}
 .modal-contact{display:block;text-align:center;text-decoration:none;background:var(--red);color:#08090a;padding:15px;margin-top:15px;font-size:11px;font-weight:800;letter-spacing:2px; transition: 0.3s;}
 .modal-contact:hover { background: var(--white); }
 
-/* --- БЛОК С ВОЛКОМ И 3D ФИГУРАМИ --- */
 .space-section { padding: 80px 20px; display: flex; flex-direction: column; align-items: center; border-top: 1px solid var(--line); background: #0a0808;}
 .photo-shop {
     width: 100%;
@@ -196,7 +233,6 @@ header{
 .about p{max-width:600px;margin:auto;color:#d5d9dc;font-size:13px;line-height:2.2;white-space:pre-wrap; letter-spacing: 0.5px;}
 .about p strong { color: var(--white); font-weight: 800;}
 
-/* --- БЛОК SUPPORT --- */
 .support-section {
     padding: 40px 20px;
     text-align: center;
@@ -258,8 +294,13 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 
 <div class="intro" id="intro">
  <div class="intro-content">
+  <div class="lang-switch">
+    <button type="button" id="langEnBtn" class="active" onclick="setLang('en')">EN</button>
+    <button type="button" id="langRuBtn" onclick="setLang('ru')">RU</button>
+  </div>
+
   <h1 class="intro-logo">Slayer<span>Shop</span></h1>
-  <div class="intro-subtitle">WELCOME TO OUR CATALOG</div>
+  <div class="intro-subtitle" data-i18n="intro.subtitle">WELCOME TO OUR CATALOG</div>
   
   <div class="eye-container">
     <div class="eye-outer"></div>
@@ -268,14 +309,14 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
     </div>
   </div>
 
-  <p class="intro-description">
-   Добро пожаловать в Slayer Shop.
-   Здесь представлен наш каталог.
-   Выберите интересующую категорию.
+  <p class="intro-description" data-i18n="intro.desc">
+   Welcome to Slayer Shop.
+   This is our catalog.
+   Choose the category you are interested in.
   </p>
   
   <div class="intro-buttons">
-      <button class="primary-btn" onclick="enterShop()">SHOP</button>
+      <button class="primary-btn" onclick="enterShop()" data-i18n="intro.shop">SHOP</button>
   </div>
  </div>
 </div>
@@ -283,47 +324,52 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 <div id="store" class="hidden">
 <header>
  <div class="brand">Slayer<span>Shop</span></div>
- <a class="header-contact" href="https://t.me/sorrowmachine" target="_blank" rel="noopener">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+ <div class="header-right">
+   <div class="lang-switch header-lang-switch">
+     <button type="button" class="langEnBtn" onclick="setLang('en')">EN</button>
+     <button type="button" class="langRuBtn" onclick="setLang('ru')">RU</button>
+   </div>
+   <a class="header-contact" href="https://t.me/sorrowmachine" target="_blank" rel="noopener" data-i18n="header.contact">CONTACT MANAGER</a>
+ </div>
 </header>
 
 <section class="hero">
- <div class="hero-label">OFFICIAL CATALOG</div>
+ <div class="hero-label" data-i18n="hero.label">OFFICIAL CATALOG</div>
  <h1>SLAYER SHOP</h1>
- <p>Выберите интересующую категорию и ознакомьтесь с каталогом.</p>
+ <p data-i18n="hero.desc">Choose the category you are interested in and browse the catalog.</p>
 </section>
 
 <main class="container">
  <section id="categoriesSection">
   <div class="section-heading">
-   <small>01 / КАТАЛОГ</small>
-   <h2>НАШИ КАТЕГОРИИ</h2>
-   <p>Выберите категорию.</p>
+   <small data-i18n="cat.headingSmall">01 / CATALOG</small>
+   <h2 data-i18n="cat.heading">OUR CATEGORIES</h2>
+   <p data-i18n="cat.desc">Choose a category.</p>
   </div>
   <div class="category-grid" id="categoryGrid"></div>
  </section>
 
  <section id="branchesSection" class="hidden">
-  <button class="back-btn" onclick="backToCategories()">← НАЗАД К КАТЕГОРИЯМ</button>
+  <button class="back-btn" onclick="backToCategories()" data-i18n="btn.backCats">← BACK TO CATEGORIES</button>
   <div class="section-heading">
-   <small>04 / ВЫБЕРИТЕ РАЗДЕЛ</small>
+   <small data-i18n="branch.headingSmall">04 / CHOOSE A SECTION</small>
    <h2 id="branchesHeading"></h2>
-   <p>Выберите одну из двух кнопок.</p>
+   <p data-i18n="branch.desc">Choose one of the two buttons.</p>
   </div>
   <div class="branch-grid" id="branchGrid"></div>
  </section>
 
  <section id="productsSection" class="hidden">
-  <button class="back-btn" id="backProducts" onclick="backFromProducts()">← НАЗАД</button>
+  <button class="back-btn" id="backProducts" onclick="backFromProducts()">← BACK</button>
   <div class="section-heading">
-   <small>КАТАЛОГ / ВЫБРАННЫЙ РАЗДЕЛ</small>
+   <small data-i18n="prod.headingSmall">CATALOG / SELECTED SECTION</small>
    <h2 id="productsHeading"></h2>
-   <p>Нажмите на товар, чтобы открыть подробную информацию.</p>
+   <p data-i18n="prod.desc">Click on a product to open detailed information.</p>
   </div>
   <div class="products-grid" id="productsGrid"></div>
  </section>
 </main>
 
-<!-- ВОЛК И 3D МОДЕЛЬ -->
 <section class="space-section">
  <div class="section-heading" style="text-align:center; width:100%;">
   <small>SLAYER SHOP</small>
@@ -339,24 +385,23 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 
 <section class="about">
  <h2>ABOUT SLAYER SHOP</h2>
- <p>
-   <strong>SLAYER SHOP</strong> — это место, где вы можете найти редкие препараты и лабораторные реагенты для своих задач. Мы не задаем лишних вопросов и гарантируем полную конфиденциальность.
+ <p data-i18n="about.text">
+   <strong>SLAYER SHOP</strong> — a place where you can find rare compounds and laboratory reagents for your tasks. We do not ask unnecessary questions and guarantee full confidentiality.
    
-   Мы обеспечиваем надежную упаковку и быструю отправку заказов в любые города и страны. Наша цель — сделать процесс покупки максимально простым, удобным и безопасным для вас.
+   We provide reliable packaging and fast shipping to any city and country. Our goal is to make the purchase process as simple, convenient and safe as possible for you.
    
-   Если вам нужен качественный продукт без лишних сложностей — вы по адресу.
+   If you need a quality product without unnecessary complications — you are in the right place.
  </p>
 </section>
 
-<!-- БЛОК ПОДДЕРЖКИ В САМОМ НИЗУ -->
 <section class="support-section">
-    <div class="support-desc">
-        Если у вас возникли вопросы по товарам, доставке или оплате, или вам нужна помощь с выбором — наша служба поддержки всегда на связи. Мы отвечаем быстро и помогаем разобраться в любых деталях.
+    <div class="support-desc" data-i18n="support.desc">
+        If you have any questions about products, delivery or payment, or you need help with your choice — our support team is always in touch. We respond quickly and help you figure out any details.
     </div>
-    <a href="https://t.me/sorrowmachine" target="_blank" class="support-btn-main">SUPPORT</a>
+    <a href="https://t.me/sorrowmachine" target="_blank" rel="noopener" class="support-btn-main">SUPPORT</a>
 </section>
 
-<footer>© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.</footer>
+<footer data-i18n="footer.text">© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.</footer>
 </div>
 
 <div class="modal" id="productModal">
@@ -364,29 +409,194 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
   <button class="close-modal" onclick="closeModal()">×</button>
   <h2 class="modal-title" id="modalTitle"></h2>
   
-  <div class="detail-label">Описание</div>
+  <div class="detail-label" data-i18n="modal.descLabel">Description</div>
   <div class="modal-description" id="modalDescription"></div>
 
   <div id="formArea" class="hidden">
-   <div class="detail-label">Выберите форму</div>
+   <div class="detail-label" data-i18n="modal.formLabel">Choose form</div>
    <div class="form-buttons" id="formButtons"></div>
   </div>
 
-  <div class="detail-label">Вариант / объём</div>
+  <div class="detail-label" data-i18n="modal.volumeLabel">Variant / volume</div>
   <div class="volume-buttons" id="volumeButtons"></div>
   <div class="price-display" id="priceDisplay"></div>
-  <a class="modal-contact" href="https://t.me/sorrowmachine" target="_blank" rel="noopener">CONTACT THE MANAGER ↗</a>
+  <div class="modal-payment" id="modalPayment"></div>
+  <div class="modal-delivery" id="modalDelivery"></div>
+  <a class="modal-contact" href="https://t.me/sorrowmachine" target="_blank" rel="noopener" data-i18n="modal.contact">CONTACT THE MANAGER ↗</a>
  </div>
 </div>
 
 <script>
+let currentLang = 'en';
+const RUB_TO_USD = 0.011;
+
+const i18n = {
+  en: {
+    'intro.subtitle': 'WELCOME TO OUR CATALOG',
+    'intro.desc': 'Welcome to Slayer Shop.\nThis is our catalog.\nChoose the category you are interested in.',
+    'intro.shop': 'SHOP',
+    'header.contact': 'CONTACT MANAGER',
+    'hero.label': 'OFFICIAL CATALOG',
+    'hero.desc': 'Choose the category you are interested in and browse the catalog.',
+    'cat.headingSmall': '01 / CATALOG',
+    'cat.heading': 'OUR CATEGORIES',
+    'cat.desc': 'Choose a category.',
+    'btn.backCats': '← BACK TO CATEGORIES',
+    'btn.backTwo': '← BACK TO TWO BUTTONS',
+    'btn.back': '← BACK',
+    'branch.headingSmall': '04 / CHOOSE A SECTION',
+    'branch.desc': 'Choose one of the two buttons.',
+    'prod.headingSmall': 'CATALOG / SELECTED SECTION',
+    'prod.desc': 'Click on a product to open detailed information.',
+    'prod.preview': 'Click for details →',
+    'prod.contact': 'CONTACT THE MANAGER',
+    'about.text': '<strong>SLAYER SHOP</strong> — a place where you can find rare compounds and laboratory reagents for your tasks. We do not ask unnecessary questions and guarantee full confidentiality.\n\nWe provide reliable packaging and fast shipping to any city and country. Our goal is to make the purchase process as simple, convenient and safe as possible for you.\n\nIf you need a quality product without unnecessary complications — you are in the right place.',
+    'support.desc': 'If you have any questions about products, delivery or payment, or you need help with your choice — our support team is always in touch. We respond quickly and help you figure out any details.',
+    'footer.text': '© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.',
+    'modal.descLabel': 'Description',
+    'modal.formLabel': 'Choose form',
+    'modal.volumeLabel': 'Variant / volume',
+    'modal.contact': 'CONTACT THE MANAGER ↗',
+    'modal.pricePrefix': 'Price: ',
+    'modal.paymentRu': 'Payment: bank card / crypto bot',
+    'modal.paymentEn': 'Payment: crypto bot only',
+    'cat.categoryLabel': 'CATEGORY',
+    'cat.twoBranches': '2 sections',
+    'cat.productsWord': 'products',
+    'branch.word': 'products',
+    'paymentRu': 'Payment: bank card / crypto bot',
+    'paymentEn': 'Payment: crypto bot only',
+    'deliveryRu': 'Worldwide delivery',
+    'deliveryEn': 'Worldwide delivery'
+  },
+  ru: {
+    'intro.subtitle': 'WELCOME TO OUR CATALOG',
+    'intro.desc': 'Добро пожаловать в Slayer Shop.\nЗдесь представлен наш каталог.\nВыберите интересующую категорию.',
+    'intro.shop': 'SHOP',
+    'header.contact': 'СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ',
+    'hero.label': 'OFFICIAL CATALOG',
+    'hero.desc': 'Выберите интересующую категорию и ознакомьтесь с каталогом.',
+    'cat.headingSmall': '01 / КАТАЛОГ',
+    'cat.heading': 'НАШИ КАТЕГОРИИ',
+    'cat.desc': 'Выберите категорию.',
+    'btn.backCats': '← НАЗАД К КАТЕГОРИЯМ',
+    'btn.backTwo': '← НАЗАД К ДВУМ КНОПКАМ',
+    'btn.back': '← НАЗАД',
+    'branch.headingSmall': '04 / ВЫБЕРИТЕ РАЗДЕЛ',
+    'branch.desc': 'Выберите одну из двух кнопок.',
+    'prod.headingSmall': 'КАТАЛОГ / ВЫБРАННЫЙ РАЗДЕЛ',
+    'prod.desc': 'Нажмите на товар, чтобы открыть подробную информацию.',
+    'prod.preview': 'Нажмите для подробностей →',
+    'prod.contact': 'CONTACT THE MANAGER',
+    'about.text': '<strong>SLAYER SHOP</strong> — это место, где вы можете найти редкие препараты и лабораторные реагенты для своих задач. Мы не задаем лишних вопросов и гарантируем полную конфиденциальность.\n\nМы обеспечиваем надежную упаковку и быструю отправку заказов в любые города и страны. Наша цель — сделать процесс покупки максимально простым, удобным и безопасным для вас.\n\nЕсли вам нужен качественный продукт без лишних сложностей — вы по адресу.',
+    'support.desc': 'Если у вас возникли вопросы по товарам, доставке или оплате, или вам нужна помощь с выбором — наша служба поддержки всегда на связи. Мы отвечаем быстро и помогаем разобраться в любых деталях.',
+    'footer.text': '© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.',
+    'modal.descLabel': 'Описание',
+    'modal.formLabel': 'Выберите форму',
+    'modal.volumeLabel': 'Вариант / объём',
+    'modal.contact': 'CONTACT THE MANAGER ↗',
+    'modal.pricePrefix': 'Цена: ',
+    'modal.paymentRu': 'Оплата: банковская карта / crypto bot',
+    'modal.paymentEn': 'Payment: crypto bot only',
+    'cat.categoryLabel': 'CATEGORY',
+    'cat.twoBranches': '2 раздела',
+    'cat.productsWord': 'товаров',
+    'branch.word': 'товаров',
+    'paymentRu': 'Оплата: банковская карта / crypto bot',
+    'paymentEn': 'Payment: crypto bot only',
+    'deliveryRu': 'Доставка по всему миру',
+    'deliveryEn': 'Worldwide delivery'
+  }
+};
+
+function t(key){
+  return (i18n[currentLang] && i18n[currentLang][key]) || key;
+}
+
+function parseRub(priceStr){
+  if(!priceStr) return null;
+  const digits = String(priceStr).replace(/[^\d]/g, '');
+  if(!digits) return null;
+  return parseInt(digits, 10);
+}
+function formatPrice(priceStr){
+  const rub = parseRub(priceStr);
+  if(rub === null) return priceStr;
+  if(currentLang === 'ru'){
+    return rub.toLocaleString('ru-RU') + '₽';
+  }
+  const usd = rub * RUB_TO_USD;
+  const rounded = Math.round(usd / 5) * 5;
+  return '$' + rounded.toLocaleString('en-US');
+}
+
+function getPaymentLabel(){
+  return currentLang === 'ru' ? t('paymentRu') : t('paymentEn');
+}
+function getDeliveryLabel(){
+  return currentLang === 'ru' ? t('deliveryRu') : t('deliveryEn');
+}
+
+function applyLang(){
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if(key === 'intro.desc' || key === 'about.text'){
+      el.innerHTML = val.replace(/\n/g, '<br>');
+    } else {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('#langRuBtn, .langRuBtn').forEach(b => b.classList.toggle('active', currentLang === 'ru'));
+  document.querySelectorAll('#langEnBtn, .langEnBtn').forEach(b => b.classList.toggle('active', currentLang === 'en'));
+
+  if(!document.getElementById('store').classList.contains('hidden')){
+    if(!document.getElementById('categoriesSection').classList.contains('hidden')){
+      renderCategories();
+    }
+    if(!document.getElementById('branchesSection').classList.contains('hidden')){
+      const heading = document.getElementById('branchesHeading').textContent;
+      const cat = categories.find(c => (c.name === heading) || (c.nameEn === heading));
+      if(cat && cat.branches) renderBranches(cat.branches);
+    }
+    if(!document.getElementById('productsSection').classList.contains('hidden')){
+      const heading = document.getElementById('productsHeading').textContent;
+      let products = null;
+      for(const cat of categories){
+        if(cat.name === heading || cat.nameEn === heading){ products = cat.products; break; }
+        if(cat.branches){
+          for(const br of cat.branches){
+            if(br.name === heading || br.nameEn === heading){ products = br.products; break; }
+          }
+        }
+        if(products) break;
+      }
+      if(products) showProducts(products, heading, previousScreen);
+    }
+  }
+
+  if(currentProduct && document.getElementById('productModal').classList.contains('active')){
+    renderFormButtons();
+    renderVolumes();
+    updatePrice();
+    document.getElementById('modalPayment').textContent = getPaymentLabel();
+    document.getElementById('modalDelivery').textContent = getDeliveryLabel();
+  }
+}
+
+function setLang(lang){
+  currentLang = lang;
+  applyLang();
+}
+
 function P(name,image,description,volume,price){
  return {name,image,description,volumes:[{volume,price}]};
 }
 
-/* КАТЕГОРИЯ 1 — LAB REAGENT */
 const category1 = {
  name:"LAB REAGENT",
+ nameEn:"LAB REAGENT",
  products:[
   P("Erdafitinib","","Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "1g","13.500₽"),
   P("Infigratinib","","Пероральный ингибитор рецепторов FGFR1-3. Альтернатива эрде для стимуляции линейного роста костей и работы с хондродисплазиями.", "1g","18.500₽"),
@@ -403,9 +613,9 @@ const category1 = {
  ]
 };
 
-/* КАТЕГОРИЯ 2 — DRUG */
 const category2 = {
  name:"DRUG",
+ nameEn:"DRUG",
  products:[
   {name:"Anastrozole", image:"", description:"Ингибитор ароматазы. Блокирует превращение тестостерона в эстроген, чтобы тот не закрывал зоны роста раньше времени.", volumes:[
       {volume:"80pills", price:"3000₽"},
@@ -418,9 +628,9 @@ const category2 = {
  ]
 };
 
-/* КАТЕГОРИЯ 3 — PEPTIDE */
 const category3 = {
  name:"PEPTIDE",
+ nameEn:"PEPTIDE",
  products:[
   P("AOD-9604","","Фрагмент гормона роста. Стимулирует липолиз (сжигание жира) и блокирует его накопление, помогая сделать лицо и тело суше.", "5vial of 5mg","4500₽"),
   P("GHK-Cu","","Медный пептид. Ускоряет синтез коллагена и заживление, что улучшает качество кожи, уменьшает морщины и укрепляет волосы.", "10 vial of 50mg","5000₽"),
@@ -440,12 +650,13 @@ const category3 = {
  ]
 };
 
-/* КАТЕГОРИЯ 4 — STEROID */
 const category4 = {
  name:"STEROID",
+ nameEn:"STEROID",
  branches:[
   {
    name:"ПЕРОРАЛЬНАЯ ФОРМА",
+   nameEn:"ORAL FORM",
    products:[
     P("Oxandrolone","","Оральный стероид. Дает сухую, качественную массу без воды и не ароматизируется, что позволяет сохранить зоны роста открытыми.", "100pills","4500₽"),
     P("Metandienone","","Оральный стероид. Быстро набирает массу и силу за счет задержки воды и азота в мышцах.", "100pills","3000₽"),
@@ -455,6 +666,7 @@ const category4 = {
   },
   {
    name:"ИНЪЕКЦИОННАЯ ФОРМА",
+   nameEn:"INJECTABLE FORM",
    products:[
     P("Trenbolone Enanthate","","Инъекционный стероид. Дает жесткие, сухие мышцы и огромную силу.", "10ml","5000₽"),
     P("Trenbolone Acetate","","Инъекционный стероид. Быстрый эфир тренболона для резкого старта и набора сухой массы.", "10ml","4500₽"),
@@ -481,9 +693,9 @@ const category4 = {
  ]
 };
 
-/* КАТЕГОРИЯ 5 — OTHER */
 const category5 = {
  name:"OTHER",
+ nameEn:"OTHER",
  products:[
   {
    name:"Tretinoin",
@@ -492,6 +704,7 @@ const category5 = {
    forms:[
     {
      name:"Гель",
+     nameEn:"Gel",
      volumes:[
       {volume:"0.025%",price:"2000₽"},
       {volume:"0.05%",price:"2000₽"},
@@ -500,6 +713,7 @@ const category5 = {
     },
     {
      name:"Крем",
+     nameEn:"Cream",
      volumes:[
       {volume:"0.025%",price:"1500₽"},
       {volume:"0.05%",price:"1500₽"},
@@ -548,17 +762,17 @@ function renderCategories(){
 
   const number=document.createElement("span");
   number.className="category-number";
-  number.textContent="0"+(index+1)+" / CATEGORY";
+  number.textContent="0"+(index+1)+" / "+t('cat.categoryLabel');
 
   const name=document.createElement("span");
   name.className="category-name";
-  name.textContent=category.name;
+  name.textContent=category[currentLang === 'ru' ? 'name' : 'nameEn'] || category.name;
 
   const count=document.createElement("span");
   count.className="category-count";
   count.textContent=category.branches
-   ?"2 раздела"
-   :category.products.length+" товаров";
+   ? t('cat.twoBranches')
+   :category.products.length+" "+t('cat.productsWord');
 
   const arrow=document.createElement("span");
   arrow.className="category-arrow";
@@ -576,10 +790,10 @@ function openCategory(index){
 
  if(category.branches){
   document.getElementById("branchesSection").classList.remove("hidden");
-  document.getElementById("branchesHeading").textContent=category.name;
+  document.getElementById("branchesHeading").textContent=category[currentLang === 'ru' ? 'name' : 'nameEn'] || category.name;
   renderBranches(category.branches);
  }else{
-  showProducts(category.products,category.name,"category");
+  showProducts(category.products, category[currentLang === 'ru' ? 'name' : 'nameEn'] || category.name, "category");
  }
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -598,11 +812,11 @@ function renderBranches(branches){
 
   const name=document.createElement("span");
   name.className="branch-name";
-  name.textContent=branch.name;
+  name.textContent=branch[currentLang === 'ru' ? 'name' : 'nameEn'] || branch.name;
 
   const count=document.createElement("span");
   count.className="branch-count";
-  count.textContent=branch.products.length+" товаров";
+  count.textContent=branch.products.length+" "+t('branch.word');
 
   const arrow=document.createElement("span");
   arrow.className="category-arrow";
@@ -610,7 +824,7 @@ function renderBranches(branches){
 
   button.append(number,name,count,arrow);
   button.onclick=()=>{
-   showProducts(branch.products,branch.name,"branch");
+   showProducts(branch.products, branch[currentLang === 'ru' ? 'name' : 'nameEn'] || branch.name, "branch");
    window.scrollTo({top:0,behavior:"smooth"});
   };
   grid.appendChild(button);
@@ -623,7 +837,7 @@ function showProducts(products,title,from){
  document.getElementById("productsSection").classList.remove("hidden");
  document.getElementById("productsHeading").textContent=title;
  document.getElementById("backProducts").textContent=
-  from==="branch"?"← НАЗАД К ДВУМ КНОПКАМ":"← НАЗАД К КАТЕГОРИЯМ";
+  from==="branch"?t('btn.backTwo'):t('btn.backCats');
 
  const grid=document.getElementById("productsGrid");
  grid.innerHTML="";
@@ -641,9 +855,17 @@ function showProducts(products,title,from){
   
   const preview = document.createElement("span");
   preview.className = "product-preview";
-  preview.textContent = "Нажмите для подробностей →";
+  preview.textContent = t('prod.preview');
 
-  button.append(name, preview);
+  const payment = document.createElement("span");
+  payment.className = "product-payment";
+  payment.textContent = getPaymentLabel();
+
+  const delivery = document.createElement("span");
+  delivery.className = "product-delivery";
+  delivery.textContent = getDeliveryLabel();
+
+  button.append(name, preview, payment, delivery);
   button.onclick=()=>openProduct(product);
 
   const contact=document.createElement("a");
@@ -651,7 +873,7 @@ function showProducts(products,title,from){
   contact.href="https://t.me/sorrowmachine";
   contact.target="_blank";
   contact.rel="noopener";
-  contact.textContent="CONTACT THE MANAGER";
+  contact.textContent=t('prod.contact');
 
   card.append(button,contact);
   grid.appendChild(card);
@@ -692,7 +914,7 @@ function openProduct(product){
   product.forms.forEach((form,index)=>{
    const button=document.createElement("button");
    button.className="choice-btn";
-   button.textContent=form.name;
+   button.textContent=form[currentLang === 'ru' ? 'name' : 'nameEn'] || form.name;
    button.onclick=()=>{
     currentForm=index;
     currentVolume=0;
@@ -707,6 +929,8 @@ function openProduct(product){
  }
 
  renderVolumes();
+ document.getElementById("modalPayment").textContent = getPaymentLabel();
+ document.getElementById("modalDelivery").textContent = getDeliveryLabel();
  document.getElementById("productModal").classList.add("active");
  document.body.style.overflow="hidden";
 }
@@ -718,8 +942,24 @@ function getVolumes(){
 }
 
 function renderFormButtons(){
- document.querySelectorAll("#formButtons button").forEach((button,index)=>{
-  button.classList.toggle("active",index===currentForm);
+ if(!currentProduct || !currentProduct.forms){
+   document.getElementById("formArea").classList.add("hidden");
+   return;
+ }
+ const formButtons = document.getElementById("formButtons");
+ formButtons.innerHTML = "";
+ currentProduct.forms.forEach((form,index)=>{
+   const button=document.createElement("button");
+   button.className="choice-btn";
+   button.textContent=form[currentLang === 'ru' ? 'name' : 'nameEn'] || form.name;
+   button.classList.toggle("active", index === currentForm);
+   button.onclick=()=>{
+     currentForm=index;
+     currentVolume=0;
+     renderFormButtons();
+     renderVolumes();
+   };
+   formButtons.appendChild(button);
  });
 }
 
@@ -745,8 +985,9 @@ function renderVolumes(){
 
 function updatePrice(){
  const item=getVolumes()[currentVolume];
+ const prefix = t('modal.pricePrefix');
  document.getElementById("priceDisplay").textContent=
-  item&&item.price?"Цена: "+item.price:"";
+  item&&item.price?prefix+formatPrice(item.price):"";
 }
 
 function closeModal(){
@@ -764,9 +1005,10 @@ document.addEventListener("keydown",function(event){
  }
 });
 
+applyLang();
+
 </script>
 
-<!-- 3D THREE.JS -->
 <script type="module">
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
