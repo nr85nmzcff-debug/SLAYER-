@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,6 +122,39 @@ header{
 .header-contact{color:var(--red);text-decoration:none;border:1px solid var(--red-dark);padding:10px 16px;font-size:10px;letter-spacing:1px; transition: 0.3s;}
 .header-contact:hover { background: var(--red); color: #08090a; }
 
+.cart-btn {
+  position: relative;
+  border: 1px solid var(--red);
+  color: var(--red);
+  background: transparent;
+  padding: 10px 16px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .3s;
+  font-weight: 700;
+}
+.cart-btn:hover {
+  background: var(--red);
+  color: #08090a;
+}
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--red);
+  color: #08090a;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  font-weight: 800;
+}
+
 .hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(180deg,#150a0a,#08090a)}
 .hero-label{font-size:10px;letter-spacing:5px;color:var(--red)}
 .hero h1{font:500 clamp(40px,7vw,68px) Oswald;letter-spacing:3px;margin:16px 0}
@@ -195,6 +227,246 @@ header{
 .modal-contact{display:block;text-align:center;text-decoration:none;background:var(--red);color:#08090a;padding:15px;margin-top:15px;font-size:11px;font-weight:800;letter-spacing:2px; transition: 0.3s;}
 .modal-contact:hover { background: var(--white); }
 
+/* ===== КОРЗИНА ===== */
+.cart-page {
+  padding: 60px 20px 80px;
+  min-height: 70vh;
+}
+.cart-wrap {
+  width: min(900px, 100%);
+  margin: auto;
+}
+.cart-page-title {
+  font: 600 clamp(32px, 5vw, 50px) Oswald;
+  margin: 0 0 10px;
+  letter-spacing: 2px;
+}
+.cart-page-title span { color: var(--red); }
+.cart-page-sub {
+  color: #a5abb0;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+.cart-empty {
+  text-align: center;
+  color: #858d94;
+  font-size: 14px;
+  padding: 60px 20px;
+  border: 1px dashed var(--red-dark);
+  margin-top: 20px;
+}
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: .2s;
+}
+.cart-item:hover {
+  border-color: var(--red);
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: Oswald, sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.cart-item-meta {
+  color: #858d94;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--red-dark);
+  padding: 4px 8px;
+}
+.cart-qty button {
+  background: transparent;
+  border: 0;
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 800;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+}
+.cart-qty button:hover { color: var(--white); }
+.cart-qty span {
+  color: var(--white);
+  font-size: 13px;
+  min-width: 20px;
+  text-align: center;
+}
+.cart-item-price {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 90px;
+  text-align: right;
+  font-family: Oswald, sans-serif;
+}
+.cart-remove {
+  background: transparent;
+  border: 1px solid var(--red-dark);
+  color: var(--red);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: .3s;
+}
+.cart-remove:hover {
+  background: var(--red);
+  color: #08090a;
+}
+
+.cart-total-box {
+  margin-top: 30px;
+  padding: 22px 25px;
+  background: linear-gradient(145deg, #1c1212, #0a0808);
+  border: 1px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 0 25px rgba(166,61,61,0.15);
+}
+.cart-total-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--red);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.cart-total-value {
+  font: 600 28px Oswald;
+  color: var(--white);
+}
+
+.checkout-section {
+  margin-top: 45px;
+  padding-top: 35px;
+  border-top: 1px solid var(--line);
+}
+.checkout-title {
+  font: 600 22px Oswald;
+  margin: 0 0 22px;
+  letter-spacing: 1px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-field.full { grid-column: 1 / -1; }
+.form-field label {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.form-field input {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--white);
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: .2s;
+}
+.form-field input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px var(--red-glow);
+}
+.form-field.error input {
+  border-color: #d33;
+}
+.form-error {
+  color: #d33;
+  font-size: 11px;
+  min-height: 14px;
+}
+
+.payment-title {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin: 22px 0 10px;
+}
+.payment-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.payment-btn {
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 1px solid var(--red-dark);
+  color: var(--white);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: .25s;
+  text-align: center;
+}
+.payment-btn:hover {
+  border-color: var(--red);
+}
+.payment-btn.active {
+  background: var(--red);
+  color: #08090a;
+  border-color: var(--red);
+  box-shadow: 0 0 20px var(--red-glow);
+}
+
+.checkout-submit {
+  margin-top: 25px;
+  width: 100%;
+  padding: 18px;
+  background: var(--red);
+  color: #08090a;
+  border: 1px solid var(--red);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 800;
+  transition: .3s;
+}
+.checkout-submit:hover {
+  background: transparent;
+  color: var(--white);
+  box-shadow: 0 0 25px var(--red-glow);
+}
+
 .space-section { padding: 80px 20px; display: flex; flex-direction: column; align-items: center; border-top: 1px solid var(--line); background: #0a0808;}
 .photo-shop {
     width: 100%;
@@ -265,7 +537,7 @@ header{
 footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var(--red);font-size:10px;letter-spacing:1px}
 
 @media(max-width:700px){
- header{padding:0 5%}
+ header{padding:0 5%; flex-wrap: wrap; height: auto; min-height: 76px; gap: 10px; padding-top: 10px; padding-bottom: 10px;}
  .category-grid{grid-template-columns:repeat(2,1fr);gap:10px}
  .category-card{min-height:135px;padding:17px}
  .category-name{font-size:21px}
@@ -277,6 +549,10 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  .hero{padding:65px 20px 50px}
  .modal-content{padding:20px}
  #canvas-container { height: 300px; }
+ .form-grid { grid-template-columns: 1fr; }
+ .payment-buttons { grid-template-columns: 1fr; }
+ .cart-item { flex-wrap: wrap; }
+ .cart-item-price { min-width: auto; text-align: left; width: 100%; }
 }
 </style>
 
@@ -329,6 +605,10 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
      <button type="button" class="langEnBtn" onclick="setLang('en')">EN</button>
      <button type="button" class="langRuBtn" onclick="setLang('ru')">RU</button>
    </div>
+   <button type="button" class="cart-btn" onclick="openCart()">
+     <span data-i18n="header.cart">CART</span>
+     <span class="cart-count" id="cartCountHeader">0</span>
+   </button>
    <a class="header-contact" href="https://t.me/sorrowmachine" target="_blank" rel="noopener" data-i18n="header.contact">CONTACT MANAGER</a>
  </div>
 </header>
@@ -370,7 +650,78 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  </section>
 </main>
 
-<section class="space-section">
+<!-- КОРЗИНА -->
+<section id="cartSection" class="cart-page hidden">
+ <div class="cart-wrap">
+  <button class="back-btn" onclick="backFromCart()">← <span data-i18n="cart.back">BACK</span></button>
+  <h1 class="cart-page-title"><span data-i18n="cart.title">YOUR</span> <span data-i18n="cart.title2">CART.</span></h1>
+  <p class="cart-page-sub" data-i18n="cart.subtitle">Review your items and fill in your delivery details to place the order.</p>
+
+  <div id="cartEmpty" class="cart-empty" data-i18n="cart.empty">Your cart is empty.</div>
+
+  <div id="cartContent" class="hidden">
+   <div class="cart-list" id="cartList"></div>
+
+   <div class="cart-total-box">
+     <span class="cart-total-label" data-i18n="cart.total">TOTAL</span>
+     <span class="cart-total-value" id="cartTotalValue">0</span>
+   </div>
+
+   <div class="checkout-section">
+    <h2 class="checkout-title" data-i18n="cart.deliveryTitle">DELIVERY DETAILS</h2>
+
+    <div class="form-grid">
+      <div class="form-field full" id="fieldName">
+        <label data-i18n="cart.fio">FULL NAME</label>
+        <input type="text" id="inputName" placeholder="">
+        <div class="form-error" id="errName"></div>
+      </div>
+
+      <div class="form-field" id="fieldCity">
+        <label data-i18n="cart.city">CITY</label>
+        <input type="text" id="inputCity" placeholder="">
+        <div class="form-error" id="errCity"></div>
+      </div>
+
+      <div class="form-field" id="fieldIndex">
+        <label data-i18n="cart.index">ZIP / INDEX</label>
+        <input type="text" id="inputIndex" placeholder="">
+        <div class="form-error" id="errIndex"></div>
+      </div>
+
+      <div class="form-field full" id="fieldAddress">
+        <label data-i18n="cart.address">DELIVERY ADDRESS / PICKUP POINT</label>
+        <input type="text" id="inputAddress" placeholder="">
+        <div class="form-error" id="errAddress"></div>
+      </div>
+
+      <div class="form-field" id="fieldPhone">
+        <label data-i18n="cart.phone">RECIPIENT PHONE</label>
+        <input type="tel" id="inputPhone" placeholder="+7...">
+        <div class="form-error" id="errPhone"></div>
+      </div>
+
+      <div class="form-field" id="fieldEmail">
+        <label data-i18n="cart.email">EMAIL (GMAIL)</label>
+        <input type="email" id="inputEmail" placeholder="name@gmail.com">
+        <div class="form-error" id="errEmail"></div>
+      </div>
+    </div>
+
+    <div class="payment-title" data-i18n="cart.paymentTitle">PAYMENT METHOD</div>
+    <div class="payment-buttons">
+      <button type="button" class="payment-btn" id="payBank" onclick="setPayment('bank')" data-i18n="cart.payBank">BANK TRANSFER</button>
+      <button type="button" class="payment-btn" id="payCrypto" onclick="setPayment('crypto')" data-i18n="cart.payCrypto">CRYPTO BOT</button>
+    </div>
+    <div class="form-error" id="errPayment" style="margin-top:8px;"></div>
+
+    <button class="checkout-submit" onclick="submitOrder()" data-i18n="cart.submit">PLACE ORDER</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="space-section" id="spaceSection">
  <div class="section-heading" style="text-align:center; width:100%;">
   <small>SLAYER SHOP</small>
   <h2>OUR SPACE</h2>
@@ -422,7 +773,8 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
   <div class="price-display" id="priceDisplay"></div>
   <div class="modal-payment" id="modalPayment"></div>
   <div class="modal-delivery" id="modalDelivery"></div>
-  <a class="modal-contact" href="https://t.me/sorrowmachine" target="_blank" rel="noopener" data-i18n="modal.contact">CONTACT THE MANAGER ↗</a>
+
+  <button type="button" class="modal-contact" onclick="addCurrentToCart()" data-i18n="modal.addToCart" style="border:0;cursor:pointer;width:100%;">ADD TO CART</button>
  </div>
 </div>
 
@@ -436,6 +788,7 @@ const i18n = {
     'intro.desc': 'Welcome to Slayer Shop.\nThis is our catalog.\nChoose the category you are interested in.',
     'intro.shop': 'SHOP',
     'header.contact': 'CONTACT MANAGER',
+    'header.cart': 'CART',
     'hero.label': 'OFFICIAL CATALOG',
     'hero.desc': 'Choose the category you are interested in and browse the catalog.',
     'cat.headingSmall': '01 / CATALOG',
@@ -457,9 +810,8 @@ const i18n = {
     'modal.formLabel': 'Choose form',
     'modal.volumeLabel': 'Variant / volume',
     'modal.contact': 'CONTACT THE MANAGER ↗',
+    'modal.addToCart': 'ADD TO CART',
     'modal.pricePrefix': 'Price: ',
-    'modal.paymentRu': 'Payment: bank card / crypto bot',
-    'modal.paymentEn': 'Payment: crypto bot only',
     'cat.categoryLabel': 'CATEGORY',
     'cat.twoBranches': '2 sections',
     'cat.productsWord': 'products',
@@ -467,13 +819,41 @@ const i18n = {
     'paymentRu': 'Payment: bank card / crypto bot',
     'paymentEn': 'Payment: crypto bot only',
     'deliveryRu': 'Worldwide delivery',
-    'deliveryEn': 'Worldwide delivery'
+    'deliveryEn': 'Worldwide delivery',
+    'cart.back': 'BACK',
+    'cart.title': 'YOUR',
+    'cart.title2': 'CART.',
+    'cart.subtitle': 'Review your items and fill in your delivery details to place the order.',
+    'cart.empty': 'Your cart is empty.',
+    'cart.total': 'TOTAL',
+    'cart.deliveryTitle': 'DELIVERY DETAILS',
+    'cart.fio': 'FULL NAME',
+    'cart.city': 'CITY',
+    'cart.index': 'ZIP / INDEX',
+    'cart.address': 'DELIVERY ADDRESS / PICKUP POINT',
+    'cart.phone': 'RECIPIENT PHONE',
+    'cart.email': 'EMAIL (GMAIL)',
+    'cart.paymentTitle': 'PAYMENT METHOD',
+    'cart.payBank': 'BANK TRANSFER',
+    'cart.payCrypto': 'CRYPTO BOT',
+    'cart.submit': 'PLACE ORDER',
+    'cart.remove': 'Remove',
+    'err.name': 'Enter a valid full name (at least 2 words).',
+    'err.city': 'Enter a city.',
+    'err.index': 'Enter a valid ZIP / index (at least 3 characters).',
+    'err.address': 'Enter a delivery address (street, house, apt./branch).',
+    'err.phone': 'Enter a valid phone number (at least 10 digits).',
+    'err.email': 'Enter a valid email (for example, name@gmail.com).',
+    'err.payment': 'Please choose a payment method.',
+    'order.bank': 'Bank transfer',
+    'order.crypto': 'Crypto bot'
   },
   ru: {
     'intro.subtitle': 'WELCOME TO OUR CATALOG',
     'intro.desc': 'Добро пожаловать в Slayer Shop.\nЗдесь представлен наш каталог.\nВыберите интересующую категорию.',
     'intro.shop': 'SHOP',
     'header.contact': 'СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ',
+    'header.cart': 'КОРЗИНА',
     'hero.label': 'OFFICIAL CATALOG',
     'hero.desc': 'Выберите интересующую категорию и ознакомьтесь с каталогом.',
     'cat.headingSmall': '01 / КАТАЛОГ',
@@ -495,17 +875,43 @@ const i18n = {
     'modal.formLabel': 'Выберите форму',
     'modal.volumeLabel': 'Вариант / объём',
     'modal.contact': 'CONTACT THE MANAGER ↗',
+    'modal.addToCart': 'В КОРЗИНУ',
     'modal.pricePrefix': 'Цена: ',
-    'modal.paymentRu': 'Оплата: банковская карта / crypto bot',
-    'modal.paymentEn': 'Payment: crypto bot only',
     'cat.categoryLabel': 'CATEGORY',
     'cat.twoBranches': '2 раздела',
     'cat.productsWord': 'товаров',
     'branch.word': 'товаров',
-    'paymentRu': 'Оплата: банковская карта / crypto bot',
-    'paymentEn': 'Payment: crypto bot only',
+    'paymentRu': 'Оплата: банковский перевод / cryptobot',
+    'paymentEn': 'Payment: bank transfer / cryptobot',
     'deliveryRu': 'Доставка по всему миру',
-    'deliveryEn': 'Worldwide delivery'
+    'deliveryEn': 'Worldwide delivery',
+    'cart.back': 'НАЗАД',
+    'cart.title': 'ВАША',
+    'cart.title2': 'КОРЗИНА.',
+    'cart.subtitle': 'Проверьте товары и заполните данные доставки, чтобы оформить заказ.',
+    'cart.empty': 'Корзина пуста.',
+    'cart.total': 'ИТОГО',
+    'cart.deliveryTitle': 'ДАННЫЕ ДОСТАВКИ',
+    'cart.fio': 'ФИО',
+    'cart.city': 'ГОРОД',
+    'cart.index': 'ИНДЕКС',
+    'cart.address': 'АДРЕС ДОСТАВКИ / ПВЗ',
+    'cart.phone': 'ТЕЛЕФОН ПОЛУЧАТЕЛЯ',
+    'cart.email': 'EMAIL (GMAIL)',
+    'cart.paymentTitle': 'СПОСОБ ОПЛАТЫ',
+    'cart.payBank': 'БАНКОВСКИЙ ПЕРЕВОД',
+    'cart.payCrypto': 'CRYPTO BOT',
+    'cart.submit': 'ОФОРМИТЬ ЗАКАЗ',
+    'cart.remove': 'Удалить',
+    'err.name': 'Введите корректное ФИО (минимум 2 слова).',
+    'err.city': 'Введите город.',
+    'err.index': 'Введите корректный индекс (минимум 3 символа).',
+    'err.address': 'Введите адрес доставки (улица, дом, кв./ПВЗ).',
+    'err.phone': 'Введите корректный номер телефона (минимум 10 цифр).',
+    'err.email': 'Введите корректный email (например, name@gmail.com).',
+    'err.payment': 'Выберите способ оплаты.',
+    'order.bank': 'Банковский перевод',
+    'order.crypto': 'Crypto bot'
   }
 };
 
@@ -519,6 +925,7 @@ function parseRub(priceStr){
   if(!digits) return null;
   return parseInt(digits, 10);
 }
+
 function formatPrice(priceStr){
   const rub = parseRub(priceStr);
   if(rub === null) return priceStr;
@@ -526,6 +933,15 @@ function formatPrice(priceStr){
     return rub.toLocaleString('ru-RU') + '₽';
   }
   const usd = rub * RUB_TO_USD;
+  const rounded = Math.round(usd / 5) * 5;
+  return '$' + rounded.toLocaleString('en-US');
+}
+
+function formatRub(n){
+  if(currentLang === 'ru'){
+    return n.toLocaleString('ru-RU') + '₽';
+  }
+  const usd = n * RUB_TO_USD;
   const rounded = Math.round(usd / 5) * 5;
   return '$' + rounded.toLocaleString('en-US');
 }
@@ -574,6 +990,10 @@ function applyLang(){
       }
       if(products) showProducts(products, heading, previousScreen);
     }
+    if(!document.getElementById('cartSection').classList.contains('hidden')){
+      renderCart();
+      updatePaymentButtons();
+    }
   }
 
   if(currentProduct && document.getElementById('productModal').classList.contains('active')){
@@ -598,11 +1018,11 @@ const category1 = {
  name:"LAB REAGENT",
  nameEn:"LAB REAGENT",
  products:[
-  P("Erdafitinib","","Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "1g","13.500₽"),
-  P("Infigratinib","","Пероральный ингибитор рецепторов FGFR1-3. Альтернатива эрде для стимуляции линейного роста костей и работы с хондродисплазиями.", "1g","18.500₽"),
-  P("WAY-316606","","Антагонист секретируемого белка SFRP1. Активирует Wnt-путь в фолликулах, что помогает бороться с облысением и стимулирует рост волос.", "1g","12.500₽"),
+  P("Erdafitinib","","Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "1g","15.500₽"),
+  P("Infigratinib","","Пероральный ингибитор рецепторов FGFR1-3. Альтернатива эрде для стимуляции линейного роста костей и работы с хондродисплазиями.", "1g","17.500₽"),
+  P("WAY-316606","","Антагонист секретируемого белка SFRP1. Активирует Wnt-путь в фолликулах, что помогает бороться с облысением и стимулирует рост волос.", "1g","13.500₽"),
   P("TYRA-300","","Селективный ингибитор рецептора FGFR3. Точечно бьет по тормозу роста костей, давая линейный прирост и открывая зоны роста.", "1g","35.000₽"),
-  P("KY19382","","Активатор сигнального пути Wnt/β-catenin. Стимулирует регенерацию тканей, продлевает активность зон роста и помогает в борьбе с алопецией.", "1g","35.000₽"),
+  P("KY19382","","Активатор сигнального пути Wnt/β-catenin. Стимулирует регенерацию тканей, продлевает активность зон роста и помогает в борьбе с алопецией.", "1g","25.500₽"),
   P("Odanacatib","","Ингибитор катепсина К. Блокирует разрушение костной ткани, что полезно для плотности костей и предотвращения остеопороза.", "1g","35.000₽"),
   P("WAY-262611","","Соединение для лабораторных исследований. Используется в изучении сигнальных путей для потенциального усиления роста костей.", "1g","35.000₽"),
   P("SAG21k","","Агонист Smoothened. Активирует Hedgehog-путь, что в контексте луксмакса используется для стимуляции хондроцитов и роста хрящевой ткани.", "100mg","45.000₽"),
@@ -740,11 +1160,216 @@ let currentForm=0;
 let currentVolume=0;
 let previousScreen="category";
 
+/* ===== КОРЗИНА ===== */
+let cart = [];
+let selectedPayment = null;
+
+function updateCartCount(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const el = document.getElementById('cartCountHeader');
+  if(el) el.textContent = count;
+}
+
+function addCurrentToCart(){
+  if(!currentProduct) return;
+  const v = getVolumes()[currentVolume];
+  if(!v) return;
+  const rub = parseRub(v.price);
+  if(rub === null) return;
+  const key = currentProduct.name + '|' + v.volume + '|' + rub;
+  const existing = cart.find(i => i.key === key);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      key: key,
+      name: currentProduct.name,
+      volume: v.volume,
+      rub: rub,
+      qty: 1
+    });
+  }
+  updateCartCount();
+  closeModal();
+  openCart();
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  updateCartCount();
+  renderCart();
+}
+
+function changeQty(index, delta){
+  if(!cart[index]) return;
+  cart[index].qty += delta;
+  if(cart[index].qty <= 0){
+    cart.splice(index,1);
+  }
+  updateCartCount();
+  renderCart();
+}
+
+function renderCart(){
+  const empty = document.getElementById('cartEmpty');
+  const content = document.getElementById('cartContent');
+  const list = document.getElementById('cartList');
+  const totalEl = document.getElementById('cartTotalValue');
+
+  if(cart.length === 0){
+    empty.classList.remove('hidden');
+    content.classList.add('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  content.classList.remove('hidden');
+
+  list.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, idx) => {
+    total += item.rub * item.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">${item.volume}</div>
+      </div>
+      <div class="cart-qty">
+        <button type="button" onclick="changeQty(${idx},-1)">−</button>
+        <span>${item.qty}</span>
+        <button type="button" onclick="changeQty(${idx},1)">+</button>
+      </div>
+      <div class="cart-item-price">${formatRub(item.rub * item.qty)}</div>
+      <button type="button" class="cart-remove" onclick="removeFromCart(${idx})">×</button>
+    `;
+    list.appendChild(row);
+  });
+
+  totalEl.textContent = formatRub(total);
+}
+
+function openCart(){
+  document.getElementById('categoriesSection').classList.add('hidden');
+  document.getElementById('branchesSection').classList.add('hidden');
+  document.getElementById('productsSection').classList.add('hidden');
+  document.getElementById('spaceSection').classList.add('hidden');
+  document.getElementById('cartSection').classList.remove('hidden');
+  renderCart();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backFromCart(){
+  document.getElementById('cartSection').classList.add('hidden');
+  document.getElementById('categoriesSection').classList.remove('hidden');
+  document.getElementById('spaceSection').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setPayment(method){
+  selectedPayment = method;
+  updatePaymentButtons();
+  document.getElementById('errPayment').textContent = '';
+}
+
+function updatePaymentButtons(){
+  const b = document.getElementById('payBank');
+  const c = document.getElementById('payCrypto');
+  if(!b || !c) return;
+  b.classList.toggle('active', selectedPayment === 'bank');
+  c.classList.toggle('active', selectedPayment === 'crypto');
+}
+
+function setFieldError(fieldId, errId, msg){
+  document.getElementById(fieldId).classList.add('error');
+  document.getElementById(errId).textContent = msg || '';
+}
+function clearFieldError(fieldId, errId){
+  document.getElementById(fieldId).classList.remove('error');
+  document.getElementById(errId).textContent = '';
+}
+
+function submitOrder(){
+  const name = document.getElementById('inputName').value.trim();
+  const city = document.getElementById('inputCity').value.trim();
+  const index = document.getElementById('inputIndex').value.trim();
+  const address = document.getElementById('inputAddress').value.trim();
+  const phone = document.getElementById('inputPhone').value.trim();
+  const email = document.getElementById('inputEmail').value.trim();
+
+  let ok = true;
+
+  if(!/^[А-Яа-яЁёA-Za-z\s\-]{3,}$/.test(name) || name.split(/\s+/).length < 2){
+    setFieldError('fieldName','errName',t('err.name'));
+    ok = false;
+  } else clearFieldError('fieldName','errName');
+
+  if(city.length < 2){
+    setFieldError('fieldCity','errCity',t('err.city'));
+    ok = false;
+  } else clearFieldError('fieldCity','errCity');
+
+  if(index.length < 3){
+    setFieldError('fieldIndex','errIndex',t('err.index'));
+    ok = false;
+  } else clearFieldError('fieldIndex','errIndex');
+
+  if(address.length < 5){
+    setFieldError('fieldAddress','errAddress',t('err.address'));
+    ok = false;
+  } else clearFieldError('fieldAddress','errAddress');
+
+  if(phone.replace(/\D/g,'').length < 10){
+    setFieldError('fieldPhone','errPhone',t('err.phone'));
+    ok = false;
+  } else clearFieldError('fieldPhone','errPhone');
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    setFieldError('fieldEmail','errEmail',t('err.email'));
+    ok = false;
+  } else clearFieldError('fieldEmail','errEmail');
+
+  if(!selectedPayment){
+    document.getElementById('errPayment').textContent = t('err.payment');
+    ok = false;
+  } else {
+    document.getElementById('errPayment').textContent = '';
+  }
+
+  if(!ok) return;
+  if(cart.length === 0) return;
+
+  const lines = [];
+  lines.push('🛒 ' + (currentLang === 'ru' ? 'НОВЫЙ ЗАКАЗ' : 'NEW ORDER'));
+  lines.push('');
+  lines.push((currentLang === 'ru' ? 'ФИО: ' : 'Full name: ') + name);
+  lines.push((currentLang === 'ru' ? 'Город: ' : 'City: ') + city);
+  lines.push((currentLang === 'ru' ? 'Индекс: ' : 'ZIP / Index: ') + index);
+  lines.push((currentLang === 'ru' ? 'Адрес доставки / ПВЗ: ' : 'Delivery address / Pickup point: ') + address);
+  lines.push((currentLang === 'ru' ? 'Телефон: ' : 'Phone: ') + phone);
+  lines.push((currentLang === 'ru' ? 'Email: ' : 'Email: ') + email);
+  lines.push('');
+  lines.push((currentLang === 'ru' ? 'Способ оплаты: ' : 'Payment method: ') + (selectedPayment === 'bank' ? t('order.bank') : t('order.crypto')));
+  lines.push('');
+  lines.push(currentLang === 'ru' ? 'ТОВАРЫ:' : 'ITEMS:');
+  cart.forEach(i => {
+    lines.push(`• ${i.name} — ${i.volume} × ${i.qty} — ${formatRub(i.rub * i.qty)}`);
+  });
+  lines.push('');
+  const total = cart.reduce((s,i)=>s + i.rub * i.qty, 0);
+  lines.push((currentLang === 'ru' ? 'ИТОГО: ' : 'TOTAL: ') + formatRub(total));
+
+  const text = encodeURIComponent(lines.join('\n'));
+  window.open('https://t.me/sorrowmachine?text=' + text, '_blank');
+}
+
 function enterShop(){
  document.getElementById("intro").classList.add("hidden");
  document.getElementById("store").classList.remove("hidden");
  renderCategories();
  init3D();
+ updateCartCount();
 }
 
 function hideSections(){
@@ -1322,4 +1947,3 @@ window.init3D = function() {
 
 </body>
 </html>
-```
