@@ -227,7 +227,6 @@ header{
 .modal-contact{display:block;text-align:center;text-decoration:none;background:var(--red);color:#08090a;padding:15px;margin-top:15px;font-size:11px;font-weight:800;letter-spacing:2px; transition: 0.3s;}
 .modal-contact:hover { background: var(--white); }
 
-/* ===== КОРЗИНА ===== */
 .cart-page {
   padding: 60px 20px 80px;
   min-height: 70vh;
@@ -534,6 +533,29 @@ header{
     box-shadow: 0 0 20px var(--red-glow);
 }
 
+.channel-section {
+    padding: 20px 20px 40px;
+    text-align: center;
+    background: #0a0808;
+}
+.channel-btn {
+    display: inline-block;
+    padding: 16px 55px;
+    border: 1px solid var(--red);
+    background: transparent;
+    color: var(--white);
+    font-weight: 800;
+    letter-spacing: 3px;
+    transition: 0.3s;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+.channel-btn:hover {
+    background: var(--red);
+    box-shadow: 0 0 20px var(--red-glow);
+}
+
 footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var(--red);font-size:10px;letter-spacing:1px}
 
 @media(max-width:700px){
@@ -650,7 +672,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  </section>
 </main>
 
-<!-- КОРЗИНА -->
 <section id="cartSection" class="cart-page hidden">
  <div class="cart-wrap">
   <button class="back-btn" onclick="backFromCart()">← <span data-i18n="cart.back">BACK</span></button>
@@ -752,6 +773,10 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
     <a href="https://t.me/sorrowmachine" target="_blank" rel="noopener" class="support-btn-main">SUPPORT</a>
 </section>
 
+<section class="channel-section">
+    <a href="https://t.me/ShopSlayer" target="_blank" rel="noopener" class="channel-btn" data-i18n="channel.btn">TELEGRAM CHANNEL</a>
+</section>
+
 <footer data-i18n="footer.text">© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.</footer>
 </div>
 
@@ -806,6 +831,7 @@ const i18n = {
     'about.text': '<strong>SLAYER SHOP</strong> — a place where you can find rare compounds and laboratory reagents for your tasks. We do not ask unnecessary questions and guarantee full confidentiality.\n\nWe provide reliable packaging and fast shipping to any city and country. Our goal is to make the purchase process as simple, convenient and safe as possible for you.\n\nIf you need a quality product without unnecessary complications — you are in the right place.',
     'support.desc': 'If you have any questions about products, delivery or payment, or you need help with your choice — our support team is always in touch. We respond quickly and help you figure out any details.',
     'footer.text': '© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.',
+    'channel.btn': 'TELEGRAM CHANNEL',
     'modal.descLabel': 'Description',
     'modal.formLabel': 'Choose form',
     'modal.volumeLabel': 'Variant / volume',
@@ -871,6 +897,7 @@ const i18n = {
     'about.text': '<strong>SLAYER SHOP</strong> — это место, где вы можете найти редкие препараты и лабораторные реагенты для своих задач. Мы не задаем лишних вопросов и гарантируем полную конфиденциальность.\n\nМы обеспечиваем надежную упаковку и быструю отправку заказов в любые города и страны. Наша цель — сделать процесс покупки максимально простым, удобным и безопасным для вас.\n\nЕсли вам нужен качественный продукт без лишних сложностей — вы по адресу.',
     'support.desc': 'Если у вас возникли вопросы по товарам, доставке или оплате, или вам нужна помощь с выбором — наша служба поддержки всегда на связи. Мы отвечаем быстро и помогаем разобраться в любых деталях.',
     'footer.text': '© 2026 SLAYER SHOP. ALL RIGHTS RESERVED.',
+    'channel.btn': 'TELEGRAM КАНАЛ',
     'modal.descLabel': 'Описание',
     'modal.formLabel': 'Выберите форму',
     'modal.volumeLabel': 'Вариант / объём',
@@ -1014,22 +1041,27 @@ function P(name,image,description,volume,price){
  return {name,image,description,volumes:[{volume,price}]};
 }
 
+function PL(name, image, descRu, descEn, volumes){
+  return {name, image, desc: {ru: descRu, en: descEn}, volumes};
+}
+
 const category1 = {
  name:"LAB REAGENT",
  nameEn:"LAB REAGENT",
  products:[
-  P("Erdafitinib","","Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "1g","15.500₽"),
-  P("Infigratinib","","Пероральный ингибитор рецепторов FGFR1-3. Альтернатива эрде для стимуляции линейного роста костей и работы с хондродисплазиями.", "1g","17.500₽"),
-  P("WAY-316606","","Антагонист секретируемого белка SFRP1. Активирует Wnt-путь в фолликулах, что помогает бороться с облысением и стимулирует рост волос.", "1g","13.500₽"),
-  P("TYRA-300","","Селективный ингибитор рецептора FGFR3. Точечно бьет по тормозу роста костей, давая линейный прирост и открывая зоны роста.", "1g","35.000₽"),
-  P("KY19382","","Активатор сигнального пути Wnt/β-catenin. Стимулирует регенерацию тканей, продлевает активность зон роста и помогает в борьбе с алопецией.", "1g","25.500₽"),
-  P("Odanacatib","","Ингибитор катепсина К. Блокирует разрушение костной ткани, что полезно для плотности костей и предотвращения остеопороза.", "1g","35.000₽"),
-  P("WAY-262611","","Соединение для лабораторных исследований. Используется в изучении сигнальных путей для потенциального усиления роста костей.", "1g","35.000₽"),
-  P("SAG21k","","Агонист Smoothened. Активирует Hedgehog-путь, что в контексте луксмакса используется для стимуляции хондроцитов и роста хрящевой ткани.", "100mg","45.000₽"),
-  P("Vepugratinib","","Селективный ингибитор FGFR3. Более чистая альтернатива для тех, кто хочет вытянуться, сохраняя обмен веществ в норме.", "1g","35.000₽"),
-  P("Tyra200","","Селективный ингибитор FGFR3. Работает на удлинение костей путем снятия блокировки с рецепторов роста в хондроцитах.", "1g","40.000₽"),
-  P("RU58841","","Нестероидный антиандроген местного действия. Блокирует DHT в фолликулах, останавливая выпадение волос.", "10g","5000₽"),
-  P("Minoxidil","","Вазодилататор для стимуляции роста волос. Улучшает кровоснабжение луковиц, продлевая фазу активного роста (анаген).", "500mg","2500₽")
+  PL("Erdafitinib", "", "Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "Selective FGFR tyrosine kinase inhibitor. Removes the biological brake from growth plates, allowing bones to lengthen.", [{volume:"1g", price:"15.500₽"}]),
+  PL("Infigratinib", "", "Пероральный ингибитор рецепторов FGFR1-3. Альтернатива эрде для стимуляции линейного роста костей и работы с хондродисплазиями.", "Oral FGFR1-3 inhibitor. An alternative to erda for stimulating linear bone growth and working with chondrodysplasias.", [{volume:"1g", price:"18.000₽"}]),
+  PL("WAY-316606", "", "Антагонист секретируемого белка SFRP1. Активирует Wnt-путь в фолликулах, что помогает бороться с облысением и стимулирует рост волос.", "SFRP1 antagonist. Activates the Wnt pathway in follicles, helping fight baldness and stimulating hair growth.", [{volume:"1g", price:"13.500₽"}]),
+  PL("TYRA-300", "", "Селективный ингибитор рецептора FGFR3. Точечно бьет по тормозу роста костей, давая линейный прирост и открывая зоны роста.", "Selective FGFR3 inhibitor. Precisely targets the bone growth brake, providing linear growth and opening growth plates.", [{volume:"1g", price:"40.000₽"}]),
+  PL("KY19382", "", "Активатор сигнального пути Wnt/β-catenin. Стимулирует регенерацию тканей, продлевает активность зон роста и помогает в борьбе с алопецией.", "Wnt/β-catenin pathway activator. Stimulates tissue regeneration, prolongs growth plate activity and helps fight alopecia.", [{volume:"1g", price:"25.500₽"}]),
+  PL("Odanacatib", "", "Ингибитор катепсина К. Блокирует разрушение костной ткани, что полезно для плотности костей и предотвращения остеопороза.", "Cathepsin K inhibitor. Blocks bone tissue destruction, useful for bone density and osteoporosis prevention.", [{volume:"1g", price:"35.000₽"}]),
+  PL("WAY-262611", "", "Соединение для лабораторных исследований. Используется в изучении сигнальных путей для потенциального усиления роста костей.", "Research compound. Used in studying signaling pathways for potential bone growth enhancement.", [{volume:"1g", price:"40.000₽"}]),
+  PL("SAG21k", "", "Агонист Smoothened. Активирует Hedgehog-путь, что в контексте луксмакса используется для стимуляции хондроцитов и роста хрящевой ткани.", "Smoothened agonist. Activates the Hedgehog pathway, used to stimulate chondrocytes and cartilage growth.", [{volume:"100mg", price:"45.000₽"}]),
+  PL("Vepugratinib", "", "Селективный ингибитор FGFR3. Более чистая альтернатива для тех, кто хочет вытянуться, сохраняя обмен веществ в норме.", "Selective FGFR3 inhibitor. A cleaner alternative for those who want to grow taller while keeping metabolism normal.", [{volume:"1g", price:"40.000₽"}]),
+  PL("Tyra200", "", "Селективный ингибитор FGFR3. Работает на удлинение костей путем снятия блокировки с рецепторов роста в хондроцитах.", "Selective FGFR3 inhibitor. Works on bone lengthening by unblocking growth receptors in chondrocytes.", [{volume:"1g", price:"45.000₽"}]),
+  PL("RU58841", "", "Нестероидный антиандроген местного действия. Блокирует DHT в фолликулах, останавливая выпадение волос.", "Topical non-steroidal antiandrogen. Blocks DHT in follicles, stopping hair loss.", [{volume:"10g", price:"5000₽"}]),
+  PL("Minoxidil", "", "Вазодилататор для стимуляции роста волос. Улучшает кровоснабжение луковиц, продлевая фазу активного роста (анаген).", "Vasodilator for hair growth stimulation. Improves blood supply to follicles, prolonging the active growth phase (anagen).", [{volume:"500mg", price:"2500₽"}]),
+  PL("Piperine Powder", "", "Порошок пиперина. Природный алкалоид, повышающий биодоступность других соединений за счет ингибирования ферментов печени и улучшения всасывания в ЖКТ. Используется в исследованиях по повышению эффективности пероральных препаратов.", "Piperine powder. A natural alkaloid that increases the bioavailability of other compounds by inhibiting liver enzymes and improving GI absorption. Used in research to enhance the efficacy of oral drugs.", [{volume:"200gr", price:"3000₽"}])
  ]
 };
 
@@ -1037,14 +1069,30 @@ const category2 = {
  name:"DRUG",
  nameEn:"DRUG",
  products:[
-  {name:"Anastrozole", image:"", description:"Ингибитор ароматазы. Блокирует превращение тестостерона в эстроген, чтобы тот не закрывал зоны роста раньше времени.", volumes:[
-      {volume:"80pills", price:"3000₽"},
-      {volume:"180pills", price:"8000₽"}
+  {
+   name:"Erdafitinib Tablets",
+   image:"",
+   desc: {
+     ru: "Таблетированная форма эрдафитиниба — селективного ингибитора FGFR1-4. Блокирует патологическую активацию рецепторов фактора роста фибробластов, снимая биологический тормоз с зон роста и позволяя костной ткани удлиняться. Применяется в исследовательских протоколах по стимуляции линейного роста и работе с хондродисплазиями. В упаковке 28 таблеток по 4 мг.",
+     en: "Tablet form of erdafitinib — a selective FGFR1-4 inhibitor. Blocks pathological activation of fibroblast growth factor receptors, removing the biological brake from growth plates and allowing bone tissue to lengthen. Used in research protocols for stimulating linear growth and working with chondrodysplasias. Pack of 28 tablets, 4 mg each."
+   },
+   volumes:[{volume:"28 tablets", price:"11.000₽"}]
+  },
+  {name:"Anastrozole", image:"", desc:{ru:"Ингибитор ароматазы. Блокирует превращение тестостерона в эстроген, чтобы тот не закрывал зоны роста раньше времени.", en:"Aromatase inhibitor. Blocks the conversion of testosterone to estrogen so it doesn't close growth plates prematurely."}, volumes:[
+      {volume:"80pills", price:"3500₽"}
   ]},
-  P("Letrozole","","Мощный ингибитор ароматазы. Используется для жесткого контроля эстрогена на курсе, чтобы держать зоны роста открытыми.", "40pills","3000₽"),
-  P("Exemestane","","Стероидный ингибитор ароматазы. Необратимо убивает фермент ароматазу, снижая уровень эстрогена и предотвращая гинекомастию.", "40pills","3000₽"),
-  P("Minoxidil","","Пероральный вазодилататор. Системное расширение сосудов улучшает питание фолликулов, что используют для густоты волос и бороды.", "100pills","2000₽"),
-  P("Sevelamer","","Фосфат-биндер. Связывает фосфор в кишечнике, защищая сосуды и почки от кальцификации при использовании ингибиторов FGFR.", "100pills","8000₽")
+  {name:"Letrozole", image:"", desc:{ru:"Мощный ингибитор ароматазы. Используется для жесткого контроля эстрогена на курсе, чтобы держать зоны роста открытыми.", en:"Powerful aromatase inhibitor. Used for strict estrogen control to keep growth plates open."}, volumes:[
+      {volume:"80pills", price:"3500₽"}
+  ]},
+  {name:"Exemestane", image:"", desc:{ru:"Стероидный ингибитор ароматазы. Необратимо убивает фермент ароматазу, снижая уровень эстрогена и предотвращая гинекомастию.", en:"Steroidal aromatase inhibitor. Irreversibly destroys the aromatase enzyme, lowering estrogen and preventing gynecomastia."}, volumes:[
+      {volume:"80pills", price:"3500₽"}
+  ]},
+  {name:"Minoxidil", image:"", desc:{ru:"Пероральный вазодилататор. Системное расширение сосудов улучшает питание фолликулов, что используют для густоты волос и бороды.", en:"Oral vasodilator. Systemic vasodilation improves follicle nutrition, used for thicker hair and beard."}, volumes:[
+      {volume:"100pills", price:"2000₽"}
+  ]},
+  {name:"Sevelamer", image:"", desc:{ru:"Фосфат-биндер. Связывает фосфор в кишечнике, защищая сосуды и почки от кальцификации при использовании ингибиторов FGFR.", en:"Phosphate binder. Binds phosphorus in the intestine, protecting vessels and kidneys from calcification when using FGFR inhibitors."}, volumes:[
+      {volume:"100pills", price:"8000₽"}
+  ]}
  ]
 };
 
@@ -1052,21 +1100,21 @@ const category3 = {
  name:"PEPTIDE",
  nameEn:"PEPTIDE",
  products:[
-  P("AOD-9604","","Фрагмент гормона роста. Стимулирует липолиз (сжигание жира) и блокирует его накопление, помогая сделать лицо и тело суше.", "5vial of 5mg","4500₽"),
-  P("GHK-Cu","","Медный пептид. Ускоряет синтез коллагена и заживление, что улучшает качество кожи, уменьшает морщины и укрепляет волосы.", "10 vial of 50mg","5000₽"),
-  P("Melanotan-II","","Аналог меланоцитстимулирующего гормона. Стимулирует выработку меланина, давая загар без солнца и повышая либидо.", "10vial of 10mg","15.000₽"),
-  P("Ipamorelin","","Агонист грелиновых рецепторов. Вызывает чистый выброс гормона роста без повышения кортизола, что полезно для роста и восстановления.", "10vial of 5mg","12.500₽"),
-  P("HCG","","Хорионический гонадотропин. Имитирует ЛГ, стимулируя яички к выработке тестостерона, что помогает избежать атрофии на курсе.", "10vial of 1000UI","5000₽"),
-  P("Retatrutide","","Тройной агонист рецепторов. Мощнейший жиросжигатель, который уменьшает аппетит и ускоряет метаболизм для сухого тела.", "1 vial of 30mg","3000₽"),
-  P("MOTS-c","","Синтетический пептид. Активирует AMPK, улучшая чувствительность к инсулину и физическую выносливость, помогая в жиросжигании.", "1 vial of 10mg","2000₽"),
-  P("PT-141","","Аналог гормона. Стимулирует ЦНС, повышая либидо и сексуальную активность без влияния на кровоток.", "1vial of 10mg","нету в наличии"),
-  P("Epitalon","","Синтетический тетрапептид. Стимулирует теломеразу, замедляя клеточное старение и улучшая качество сна и кожи.", "1vial of 10mg","2500₽"),
-  P("GHRP-2","","Агонист грелиновых рецепторов. Сильно повышает уровень гормона роста и аппетит, что помогает набирать массу.", "5vial of 5mg","3000₽"),
-  P("GHRP-6","","Агонист грелиновых рецепторов. Вызывает мощный выброс GH и дикий голод, что идеально для тех, кому сложно набрать вес.", "5vial of 5mg","3000₽"),
-  P("CJC-1295","","Аналог GRF. Удлиняет время жизни собственного GH, делая выбросы более стабильными и продлевая анаболический эффект.", "1vial of 10mg","2500₽"),
-  P("Glow","","Комплексный пептидный препарат. Улучшает состояние кожи, волос и ногтей, давая визуальный эффект свежести и здоровья.", "1vial of 70mg","2500₽"),
-  P("TB-500","","Синтетический пептид. Ускоряет заживление тканей, восстановление после травм и улучшает гибкость.", "1vial of 10mg","2000₽"),
-  P("BPC-157","","Пептид для восстановления. Ускоряет заживление суставов, связок и ЖКТ, позволяя тренироваться чаще и тяжелее.", "1vial of 10mg","2000₽")
+  PL("AOD-9604", "", "Фрагмент гормона роста. Стимулирует липолиз (сжигание жира) и блокирует его накопление, помогая сделать лицо и тело суше.", "Growth hormone fragment. Stimulates lipolysis (fat burning) and blocks fat accumulation, helping make face and body leaner.", [{volume:"5vial of 5mg", price:"4500₽"}]),
+  PL("GHK-Cu", "", "Медный пептид. Ускоряет синтез коллагена и заживление, что улучшает качество кожи, уменьшает морщины и укрепляет волосы.", "Copper peptide. Accelerates collagen synthesis and healing, improving skin quality, reducing wrinkles and strengthening hair.", [{volume:"10 vial of 50mg", price:"5000₽"}]),
+  PL("Melanotan-II", "", "Аналог меланоцитстимулирующего гормона. Стимулирует выработку меланина, давая загар без солнца и повышая либидо.", "Melanocyte-stimulating hormone analog. Stimulates melanin production, giving a tan without sun and increasing libido.", [{volume:"10vial of 10mg", price:"15.000₽"}]),
+  PL("Ipamorelin", "", "Агонист грелиновых рецепторов. Вызывает чистый выброс гормона роста без повышения кортизола, что полезно для роста и восстановления.", "Ghrelin receptor agonist. Causes a clean growth hormone release without raising cortisol, useful for growth and recovery.", [{volume:"10vial of 5mg", price:"12.500₽"}]),
+  PL("HCG", "", "Хорионический гонадотропин. Имитирует ЛГ, стимулируя яички к выработке тестостерона, что помогает избежать атрофии на курсе.", "Human chorionic gonadotropin. Mimics LH, stimulating the testes to produce testosterone, helping avoid atrophy.", [{volume:"10vial of 1000UI", price:"5000₽"}]),
+  PL("Retatrutide", "", "Тройной агонист рецепторов. Мощнейший жиросжигатель, который уменьшает аппетит и ускоряет метаболизм для сухого тела.", "Triple receptor agonist. Powerful fat burner that reduces appetite and speeds up metabolism for a lean body.", [{volume:"1 vial of 30mg", price:"3000₽"}]),
+  PL("MOTS-c", "", "Синтетический пептид. Активирует AMPK, улучшая чувствительность к инсулину и физическую выносливость, помогая в жиросжигании.", "Synthetic peptide. Activates AMPK, improving insulin sensitivity and physical endurance, helping with fat burning.", [{volume:"1 vial of 10mg", price:"2000₽"}]),
+  PL("PT-141", "", "Аналог гормона. Стимулирует ЦНС, повышая либидо и сексуальную активность без влияния на кровоток.", "Hormone analog. Stimulates the CNS, increasing libido and sexual activity without affecting blood flow.", [{volume:"1vial of 10mg", price:"нету в наличии"}]),
+  PL("Epitalon", "", "Синтетический тетрапептид. Стимулирует теломеразу, замедляя клеточное старение и улучшая качество сна и кожи.", "Synthetic tetrapeptide. Stimulates telomerase, slowing cellular aging and improving sleep and skin quality.", [{volume:"1vial of 10mg", price:"2500₽"}]),
+  PL("GHRP-2", "", "Агонист грелиновых рецепторов. Сильно повышает уровень гормона роста и аппетит, что помогает набирать массу.", "Ghrelin receptor agonist. Strongly increases growth hormone levels and appetite, helping gain mass.", [{volume:"5vial of 5mg", price:"3000₽"}]),
+  PL("GHRP-6", "", "Агонист грелиновых рецепторов. Вызывает мощный выброс GH и дикий голод, что идеально для тех, кому сложно набрать вес.", "Ghrelin receptor agonist. Causes powerful GH release and intense hunger, ideal for those who struggle to gain weight.", [{volume:"5vial of 5mg", price:"3000₽"}]),
+  PL("CJC-1295", "", "Аналог GRF. Удлиняет время жизни собственного GH, делая выбросы более стабильными и продлевая анаболический эффект.", "GRF analog. Extends the lifespan of natural GH, making releases more stable and prolonging the anabolic effect.", [{volume:"1vial of 10mg", price:"2500₽"}]),
+  PL("Glow", "", "Комплексный пептидный препарат. Улучшает состояние кожи, волос и ногтей, давая визуальный эффект свежести и здоровья.", "Complex peptide preparation. Improves skin, hair and nails, giving a visual effect of freshness and health.", [{volume:"1vial of 70mg", price:"2500₽"}]),
+  PL("TB-500", "", "Синтетический пептид. Ускоряет заживление тканей, восстановление после травм и улучшает гибкость.", "Synthetic peptide. Accelerates tissue healing, recovery after injuries and improves flexibility.", [{volume:"1vial of 10mg", price:"2000₽"}]),
+  PL("BPC-157", "", "Пептид для восстановления. Ускоряет заживление суставов, связок и ЖКТ, позволяя тренироваться чаще и тяжелее.", "Recovery peptide. Accelerates healing of joints, ligaments and the GI tract, allowing you to train more often and heavier.", [{volume:"1vial of 10mg", price:"2000₽"}])
  ]
 };
 
@@ -1078,36 +1126,36 @@ const category4 = {
    name:"ПЕРОРАЛЬНАЯ ФОРМА",
    nameEn:"ORAL FORM",
    products:[
-    P("Oxandrolone","","Оральный стероид. Дает сухую, качественную массу без воды и не ароматизируется, что позволяет сохранить зоны роста открытыми.", "100pills","4500₽"),
-    P("Metandienone","","Оральный стероид. Быстро набирает массу и силу за счет задержки воды и азота в мышцах.", "100pills","3000₽"),
-    P("Oxymetholone","","Оральный стероид. Самый мощный препарат для набора массы, сильно заливает водой и повышает силу.", "100pills","5000₽"),
-    P("Stanozolol","","Оральный стероид. Придает мышцам жесткость и рельеф, не задерживает воду.", "100pills","3000₽")
+    PL("Oxandrolone", "", "Оральный стероид. Дает сухую, качественную массу без воды и не ароматизируется, что позволяет сохранить зоны роста открытыми.", "Oral steroid. Gives dry, quality mass without water and does not aromatize, helping keep growth plates open.", [{volume:"100pills", price:"4500₽"}]),
+    PL("Metandienone", "", "Оральный стероид. Быстро набирает массу и силу за счет задержки воды и азота в мышцах.", "Oral steroid. Quickly builds mass and strength through water and nitrogen retention in muscles.", [{volume:"100pills", price:"3000₽"}]),
+    PL("Oxymetholone", "", "Оральный стероид. Самый мощный препарат для набора массы, сильно заливает водой и повышает силу.", "Oral steroid. The most powerful mass-building drug, causes strong water retention and boosts strength.", [{volume:"100pills", price:"5000₽"}]),
+    PL("Stanozolol", "", "Оральный стероид. Придает мышцам жесткость и рельеф, не задерживает воду.", "Oral steroid. Gives muscles hardness and definition, does not retain water.", [{volume:"100pills", price:"3000₽"}])
    ]
   },
   {
    name:"ИНЪЕКЦИОННАЯ ФОРМА",
    nameEn:"INJECTABLE FORM",
    products:[
-    P("Trenbolone Enanthate","","Инъекционный стероид. Дает жесткие, сухие мышцы и огромную силу.", "10ml","5000₽"),
-    P("Trenbolone Acetate","","Инъекционный стероид. Быстрый эфир тренболона для резкого старта и набора сухой массы.", "10ml","4500₽"),
-    P("Trenbolone Hexa","","Инъекционный стероид. Медленный эфир, обеспечивающий долгий и стабильный фон тренболона.", "10ml","8000₽"),
-    P("Tri-Tren","","Инъекционный стероид. Смесь трех эфиров тренболона для быстрого старта и долгого действия.", "10ml","5500₽"),
-    P("Testosterone Enanthate","","Инъекционный стероид. Базовый препарат для набора массы и силы.", "10ml","5000₽"),
-    P("Testosterone Acetate","","Инъекционный стероид. Короткий эфир тестостерона для быстрого пика и контроля уровня гормона.", "10ml","4500₽"),
-    P("Testosterone Cypionate","","Инъекционный стероид. Длинный эфир, дающий стабильный уровень тестостерона и хороший набор массы.", "10ml","5000₽"),
-    P("Testosterone Phenylpropionate","","Инъекционный стероид. Средний эфир, нечто среднее между пропионатом и энантатом по скорости действия.", "30ml","5000₽"),
-    P("Testosterone Propionate","","Инъекционный стероид. Короткий эфир, требует частых инъекций, но дает минимальную задержку воды.", "30ml","5500₽"),
-    P("Sustanon","","Инъекционный стероид. Смесь четырех эфиров тестостерона для быстрого и долгого эффекта.", "10ml","3000₽"),
-    P("Methyltrienolone","","Инъекционный стероид. Экстремально мощный препарат, дает жесткость и силу.", "10ml","3500₽"),
-    P("Decanoate Phenylpropionate","","Инъекционный стероид. Комбинированный эфир для длительного набора массы и удержания азота.", "10ml","3500₽"),
-    P("Nandrolone Decanoate","","Инъекционный стероид. Отлично набирает массу и укрепляет связки.", "10ml","4000₽"),
-    P("Oxymetholone (Inj)","","Инъекционный стероид. Мощный анаболик для набора массы, аналог Анадрола, но в инъекциях.", "10ml","3500₽"),
-    P("Boldenone","","Инъекционный стероид. Дает медленный, но качественный набор массы и повышает выносливость.", "10ml","4500₽"),
-    P("Stanozolol (Inj)","","Инъекционный стероид. Винстрол в инъекциях для сухости и рельефа, не задерживает воду.", "10ml","2500₽"),
-    P("Masteron","","Инъекционный стероид. Дает жесткость и рельеф мышцам, используется на сушке.", "10ml","5500₽"),
-    P("Methenolone Enanthate","","Инъекционный стероид. Примоболан для медленного и качественного набора сухой массы.", "10ml","6500₽"),
-    P("Nandrolone Phenylpropionate","","Инъекционный стероид. НФП для быстрого набора массы и улучшения связок.", "10ml","3500₽"),
-    P("Metandienone (Inj)","","Инъекционный стероид. Метан в инъекциях для быстрого набора массы и силы.", "10ml","3000₽")
+    PL("Trenbolone Enanthate", "", "Инъекционный стероид. Дает жесткие, сухие мышцы и огромную силу.", "Injectable steroid. Gives hard, dry muscles and huge strength.", [{volume:"10ml", price:"5000₽"}]),
+    PL("Trenbolone Acetate", "", "Инъекционный стероид. Быстрый эфир тренболона для резкого старта и набора сухой массы.", "Injectable steroid. Fast trenbolone ester for a sharp start and dry mass gain.", [{volume:"10ml", price:"4500₽"}]),
+    PL("Trenbolone Hexa", "", "Инъекционный стероид. Медленный эфир, обеспечивающий долгий и стабильный фон тренболона.", "Injectable steroid. Slow ester providing a long and stable trenbolone background.", [{volume:"10ml", price:"8000₽"}]),
+    PL("Tri-Tren", "", "Инъекционный стероид. Смесь трех эфиров тренболона для быстрого старта и долгого действия.", "Injectable steroid. Blend of three trenbolone esters for a fast start and long action.", [{volume:"10ml", price:"5500₽"}]),
+    PL("Testosterone Enanthate", "", "Инъекционный стероид. Базовый препарат для набора массы и силы.", "Injectable steroid. Base drug for mass and strength gain.", [{volume:"10ml", price:"5000₽"}]),
+    PL("Testosterone Acetate", "", "Инъекционный стероид. Короткий эфир тестостерона для быстрого пика и контроля уровня гормона.", "Injectable steroid. Short testosterone ester for a quick peak and hormone level control.", [{volume:"10ml", price:"4500₽"}]),
+    PL("Testosterone Cypionate", "", "Инъекционный стероид. Длинный эфир, дающий стабильный уровень тестостерона и хороший набор массы.", "Injectable steroid. Long ester giving a stable testosterone level and good mass gain.", [{volume:"10ml", price:"5000₽"}]),
+    PL("Testosterone Phenylpropionate", "", "Инъекционный стероид. Средний эфир, нечто среднее между пропионатом и энантатом по скорости действия.", "Injectable steroid. Medium ester, something between propionate and enanthate in action speed.", [{volume:"30ml", price:"5000₽"}]),
+    PL("Testosterone Propionate", "", "Инъекционный стероид. Короткий эфир, требует частых инъекций, но дает минимальную задержку воды.", "Injectable steroid. Short ester, requires frequent injections but gives minimal water retention.", [{volume:"30ml", price:"5500₽"}]),
+    PL("Sustanon", "", "Инъекционный стероид. Смесь четырех эфиров тестостерона для быстрого и долгого эффекта.", "Injectable steroid. Blend of four testosterone esters for a fast and long-lasting effect.", [{volume:"10ml", price:"3000₽"}]),
+    PL("Methyltrienolone", "", "Инъекционный стероид. Экстремально мощный препарат, дает жесткость и силу.", "Injectable steroid. Extremely powerful drug, gives hardness and strength.", [{volume:"10ml", price:"3500₽"}]),
+    PL("Decanoate Phenylpropionate", "", "Инъекционный стероид. Комбинированный эфир для длительного набора массы и удержания азота.", "Injectable steroid. Combined ester for long mass gain and nitrogen retention.", [{volume:"10ml", price:"3500₽"}]),
+    PL("Nandrolone Decanoate", "", "Инъекционный стероид. Отлично набирает массу и укрепляет связки.", "Injectable steroid. Excellent for mass gain and strengthening ligaments.", [{volume:"10ml", price:"4000₽"}]),
+    PL("Oxymetholone (Inj)", "", "Инъекционный стероид. Мощный анаболик для набора массы, аналог Анадрола, но в инъекциях.", "Injectable steroid. Powerful anabolic for mass gain, an Anadrol analog but injectable.", [{volume:"10ml", price:"3500₽"}]),
+    PL("Boldenone", "", "Инъекционный стероид. Дает медленный, но качественный набор массы и повышает выносливость.", "Injectable steroid. Gives slow but quality mass gain and increases endurance.", [{volume:"10ml", price:"4500₽"}]),
+    PL("Stanozolol (Inj)", "", "Инъекционный стероид. Винстрол в инъекциях для сухости и рельефа, не задерживает воду.", "Injectable steroid. Winstrol in injectable form for dryness and definition, does not retain water.", [{volume:"10ml", price:"2500₽"}]),
+    PL("Masteron", "", "Инъекционный стероид. Дает жесткость и рельеф мышцам, используется на сушке.", "Injectable steroid. Gives muscle hardness and definition, used during cutting.", [{volume:"10ml", price:"5500₽"}]),
+    PL("Methenolone Enanthate", "", "Инъекционный стероид. Примоболан для медленного и качественного набора сухой массы.", "Injectable steroid. Primobolan for slow and quality dry mass gain.", [{volume:"10ml", price:"6500₽"}]),
+    PL("Nandrolone Phenylpropionate", "", "Инъекционный стероид. НФП для быстрого набора массы и улучшения связок.", "Injectable steroid. NPP for fast mass gain and ligament improvement.", [{volume:"10ml", price:"3500₽"}]),
+    PL("Metandienone (Inj)", "", "Инъекционный стероид. Метан в инъекциях для быстрого набора массы и силы.", "Injectable steroid. Methandienone in injectable form for fast mass and strength gain.", [{volume:"10ml", price:"3000₽"}])
    ]
   }
  ]
@@ -1118,10 +1166,12 @@ const category5 = {
  nameEn:"OTHER",
  products:[
   {
-   ("Romosozumab", "", "Антитело против склеростина. Усиливает образование кости и снижает её резорбцию, увеличивая плотность и прочность костной ткани. Исследуется в контексте регенерации костей и анаболической терапии.", "Anti-sclerostin antibody. Increases bone formation and reduces resorption, boosting bone density and strength. Studied for bone regeneration and anabolic therapy.", [{volume:"2 syringe", price:"35.000₽"}])
    name:"Tretinoin",
    image:"",
-   description:"Ретиноид для наружного применения. Ускоряет обновление кожи, борется с акне и улучшает текстуру, делая лицо чище.",
+   desc: {
+     ru: "Ретиноид для наружного применения. Ускоряет обновление кожи, борется с акне и улучшает текстуру, делая лицо чище.",
+     en: "Topical retinoid. Accelerates skin renewal, fights acne and improves texture, making the face clearer."
+   },
    forms:[
     {
      name:"Гель",
@@ -1143,27 +1193,49 @@ const category5 = {
     }
    ]
   },
-  P("Bacteriostatic Water","","Бактериостатическая вода. Стерильная среда для разведения пептидов, сохраняющая их активность.", "30ml","2500₽"),
-  P("Azelaic Gel","","Гель для кожи. Убирает покраснения, борется с акне и выравнивает тон лица.", "20%","2000₽"),
-  P("Hydrocortisone","","Крем с гидрокортизоном. Быстро снимает воспаление и зуд, помогает заживать раздражениям.", "4%","1500₽"),
-  P("Инсулиновые шприцы","","Стерильные шприцы. Нужны для точного введения пептидов и инъекционных препаратов.", "100pcs","2500₽"),
-  P("Minoxidil Whey","","Сыворотка для волос. Местное расширение сосудов для стимуляции роста волос и густоты.", "30ml","2000₽"),
-  P("RU58841 Whey","","Сыворотка для волос. Локальный антиандроген, блокирующий DHT в коже головы для остановки выпадения.", "30ml","2000₽"),
-  P("PP405 Whey","","Сыворотка для волос. Экспериментальный препарат, пробуждающий спящие фолликулы для роста новых волос.", "30ml","2000₽"),
-  P("JW0061","","Сыворотка для волос. Стимулирует Wnt-путь для роста фолликулов, улучшая густоту и плотность.", "30ml","2000₽")
+  PL("Bacteriostatic Water", "", "Бактериостатическая вода. Стерильная среда для разведения пептидов, сохраняющая их активность.", "Bacteriostatic water. Sterile medium for diluting peptides, preserving their activity.", [{volume:"30ml", price:"2500₽"}]),
+  PL("Azelaic Gel", "", "Гель для кожи. Убирает покраснения, борется с акне и выравнивает тон лица.", "Skin gel. Removes redness, fights acne and evens out skin tone.", [{volume:"20%", price:"2000₽"}]),
+  PL("Hydrocortisone", "", "Крем с гидрокортизоном. Быстро снимает воспаление и зуд, помогает заживать раздражениям.", "Hydrocortisone cream. Quickly relieves inflammation and itching, helps irritation heal.", [{volume:"4%", price:"1500₽"}]),
+  PL("Инсулиновые шприцы", "", "Стерильные шприцы. Нужны для точного введения пептидов и инъекционных препаратов.", "Sterile syringes. Needed for precise administration of peptides and injectables.", [{volume:"100pcs", price:"2500₽"}]),
+  PL("Minoxidil Whey", "", "Сыворотка для волос. Местное расширение сосудов для стимуляции роста волос и густоты.", "Hair serum. Local vasodilation to stimulate hair growth and thickness.", [{volume:"30ml", price:"2000₽"}]),
+  PL("RU58841 Whey", "", "Сыворотка для волос. Локальный антиандроген, блокирующий DHT в коже головы для остановки выпадения.", "Hair serum. Local antiandrogen blocking DHT in the scalp to stop hair loss.", [{volume:"30ml", price:"2000₽"}]),
+  PL("PP405 Whey", "", "Сыворотка для волос. Экспериментальный препарат, пробуждающий спящие фолликулы для роста новых волос.", "Hair serum. Experimental drug that awakens dormant follicles for new hair growth.", [{volume:"30ml", price:"2000₽"}]),
+  PL("JW0061", "", "Сыворотка для волос. Стимулирует Wnt-путь для роста фолликулов, улучшая густоту и плотность.", "Hair serum. Stimulates the Wnt pathway for follicle growth, improving thickness and density.", [{volume:"30ml", price:"2000₽"}])
  ]
 };
 
-const categories=[category1, category2, category3, category4, category5];
+const category6 = {
+ name:"MOLECULE",
+ nameEn:"MOLECULE",
+ products:[
+  PL("Molecule Plus", "", "Комплекс для запуска метаболизма и мягкого снижения веса. Помогает организму эффективнее сжигать калории и избавляться от лишней воды.", "Complex for boosting metabolism and gentle weight loss. Helps the body burn calories more efficiently and shed excess water.", [{volume:"40 capsule", price:"2000₽"}]),
+  PL("Molecule Premium", "", "Премиальная формула для контроля аппетита и ускорения липолиза. Блокирует тягу к сладкому и дает заряд энергии на весь день.", "Premium formula for appetite control and accelerated lipolysis. Blocks sugar cravings and provides energy for the whole day.", [{volume:"46 capsule", price:"2000₽"}]),
+  PL("Molecule Ultra", "", "Максимальная концентрация жиросжигателей для интенсивного сжигания подкожного жира. Работает даже в проблемных зонах.", "Maximum concentration of fat burners for intensive burning of subcutaneous fat. Works even in problem areas.", [{volume:"30 capsule", price:"2000₽"}]),
+  PL("Molecule Plus Premium", "", "Мощный дуэт для сушки. Ускоряет метаболизм, сохраняет мышечную массу и придает телу рельефность.", "Powerful cutting duo. Speeds up metabolism, preserves muscle mass and gives the body definition.", [{volume:"30 capsule", price:"3000₽"}]),
+  PL("Mineral Balance", "", "Восстанавливает водно-солевой баланс во время диеты. Убирает отеки и помогает избежать срывов из-за нехватки микроэлементов.", "Restores water-salt balance during dieting. Removes swelling and helps avoid breakdowns due to lack of micronutrients.", [{volume:"30 capsule", price:"2000₽"}]),
+  PL("Surpressa", "", "Специализированный комплекс для подавления аппетита. Снижает тягу к перекусам и помогает легче переносить дефицит калорий.", "Specialized appetite suppressant complex. Reduces the urge to snack and makes it easier to handle a calorie deficit.", [{volume:"36 capsule", price:"2000₽"}]),
+  PL("Amelan", "", "Способствует мягкому снижению веса и улучшению тонуса кожи. Помогает избежать обвисания при быстром похудении.", "Promotes gentle weight loss and improves skin tone. Helps avoid sagging during rapid weight loss.", [{volume:"60 capsule", price:"2000₽"}]),
+  PL("Slim complex", "", "Базовый комплекс для похудения. Ускоряет обмен веществ, выводит лишнюю жидкость и способствует сжиганию жировых отложений.", "Basic weight loss complex. Speeds up metabolism, removes excess fluid and promotes fat burning.", [{volume:"60 capsule", price:"2000₽"}]),
+  PL("Swaxp pro", "", "Мощный термогенный жиросжигатель для продвинутых. Повышает температуру тела, заставляя тратить больше калорий даже в покое.", "Powerful thermogenic fat burner for advanced users. Raises body temperature, forcing you to burn more calories even at rest.", [{volume:"30 capsule", price:"3000₽"}]),
+  PL("Swaxp neo", "", "Жиросжигатель нового поколения. Мягко ускоряет липолиз, блокирует усвоение жиров из пищи и улучшает рельеф.", "Next-generation fat burner. Gently accelerates lipolysis, blocks fat absorption from food and improves definition.", [{volume:"30 capsule", price:"2500₽"}]),
+  PL("Ozempic", "", "Агонист GLP-1 для лечения ожирения. Сильно снижает аппетит, замедляет опорожнение желудка и способствует значительной потере веса.", "GLP-1 agonist for obesity treatment. Strongly reduces appetite, slows gastric emptying and promotes significant weight loss.", [{volume:"60 capsule", price:"2000₽"}])
+ ]
+};
+
+const categories=[category1, category2, category3, category4, category5, category6];
 
 let currentProduct=null;
 let currentForm=0;
 let currentVolume=0;
 let previousScreen="category";
 
-/* ===== КОРЗИНА ===== */
 let cart = [];
 let selectedPayment = null;
+
+function productDesc(product){
+  if(product.desc) return product.desc[currentLang] || product.desc.ru || product.desc.en;
+  return product.description || "";
+}
 
 function updateCartCount(){
   const count = cart.reduce((s,i)=>s+i.qty,0);
@@ -1528,7 +1600,7 @@ function openProduct(product){
  currentVolume=0;
 
  document.getElementById("modalTitle").textContent=product.name;
- document.getElementById("modalDescription").textContent=product.description||"";
+ document.getElementById("modalDescription").textContent=productDesc(product);
 
  const formArea=document.getElementById("formArea");
  const formButtons=document.getElementById("formButtons");
@@ -1804,147 +1876,4 @@ window.init3D = function() {
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       const cols = 2, rows = 5;
-      const cw = W / cols, ch = H / rows;
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          const cx = col * cw + cw / 2;
-          const cy = r * ch + ch / 2;
-          const radGrad = ctx.createRadialGradient(cx - 20, cy - 20, 10, cx, cy, cw * 0.35);
-          radGrad.addColorStop(0, '#555555');
-          radGrad.addColorStop(0.7, '#333333');
-          radGrad.addColorStop(1, '#111111');
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, cw * 0.35, ch * 0.4, 0, 0, Math.PI * 2);
-          ctx.fillStyle = radGrad;
-          ctx.fill();
-          ctx.strokeStyle = '#ff2222';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-      }
-      ctx.fillStyle = '#ff2222';
-      ctx.fillRect(0, H/2 - 50, W, 18);
-      ctx.fillRect(0, H/2 - 15, W, 18);
-      ctx.fillStyle = '#ff2222';
-      ctx.font = 'bold 28px Arial';
-      ctx.textAlign = 'center';
-      ctx.fillText('Vepugratinib (LOXO-435) Tablets 100mg', W/2, 55);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 40px Arial';
-      ctx.fillText('LOXO-435', W/2, H/2 + 70);
-      return new THREE.CanvasTexture(c);
-    }
-
-    const frontTex = makeFrontTexture();
-    const sideTex = makeSideTexture();
-    const topTex = makeTopTexture();
-
-    const frontMat = new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.75, metalness: 0.1 });
-    const sideMat  = new THREE.MeshStandardMaterial({ map: sideTex,  roughness: 0.75, metalness: 0.1 });
-    const topMat   = new THREE.MeshStandardMaterial({ map: topTex,   roughness: 0.75, metalness: 0.1 });
-    const plainMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.8, metalness: 0.15 });
-
-    const boxMaterials = [
-      sideMat, sideMat, topMat, plainMat, frontMat, plainMat
-    ];
-
-    const mainGroup = new THREE.Group();
-    scene.add(mainGroup);
-
-    const boxGeo = new THREE.BoxGeometry(4.0, 2.8, 2.5);
-    const box = new THREE.Mesh(boxGeo, boxMaterials);
-    box.castShadow = true;
-    mainGroup.add(box);
-
-    const blisterTex = makeBlisterTexture();
-    const blisterMat = new THREE.MeshStandardMaterial({ map: blisterTex, roughness: 0.35, metalness: 0.5 });
-
-    function createBlister(width, height) {
-      const geo = new THREE.BoxGeometry(width, height, 0.12);
-      const mesh = new THREE.Mesh(geo, blisterMat);
-      const cols = 2, rows = 5;
-      const pillGeo = new THREE.SphereGeometry(0.22, 16, 16);
-      const pillMat = new THREE.MeshStandardMaterial({ color: 0xffdddd, roughness: 0.4, metalness: 0.1, emissive: 0x440000, emissiveIntensity: 0.4 });
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          const px = -width / 2 + (col + 0.5) * (width / cols);
-          const py = height / 2 - (r + 0.5) * (height / rows);
-          const pill = new THREE.Mesh(pillGeo, pillMat);
-          pill.position.set(px, py, 0.1);
-          pill.scale.set(1, 1, 0.5);
-          mesh.add(pill);
-        }
-      }
-      return mesh;
-    }
-
-    const blister1 = createBlister(4.2, 2.0);
-    blister1.position.set(0, -1.6, 1.6);
-    blister1.rotation.x = -Math.PI / 2 + 0.2;
-    blister1.rotation.z = -0.05;
-    mainGroup.add(blister1);
-
-    const blister2 = createBlister(4.2, 2.0);
-    blister2.position.set(0.2, -1.5, 1.2);
-    blister2.rotation.x = -Math.PI / 2 + 0.15;
-    blister2.rotation.z = 0.1;
-    mainGroup.add(blister2);
-
-    const clock = new THREE.Clock();
-    let isDragging = false;
-    let previousMousePosition = { x: 0, y: 0 };
-
-    let targetRotationY = 0;
-    let targetRotationX = 0;
-
-    container.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        previousMousePosition = { x: e.offsetX, y: e.offsetY };
-    });
-    container.addEventListener('mousemove', (e) => {
-        if (isDragging) {
-            const deltaMove = {
-                x: e.offsetX - previousMousePosition.x,
-                y: e.offsetY - previousMousePosition.y
-            };
-            targetRotationY += deltaMove.x * 0.01;
-            targetRotationX += deltaMove.y * 0.01;
-            previousMousePosition = { x: e.offsetX, y: e.offsetY };
-        }
-    });
-    container.addEventListener('mouseup', () => isDragging = false);
-    container.addEventListener('mouseleave', () => isDragging = false);
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      if (!isDragging) {
-          targetRotationY += 0.005;
-      }
-
-      mainGroup.rotation.y += (targetRotationY - mainGroup.rotation.y) * 0.1;
-      mainGroup.rotation.x += (targetRotationX - mainGroup.rotation.x) * 0.1;
-
-      mainGroup.position.y = Math.sin(t * 1.0) * 0.05;
-
-      const pulse = 0.5 + 0.5 * Math.sin(t * 2.0);
-      bloomPass.strength = 0.35 + pulse * 0.25;
-
-      composer.render();
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      composer.setSize(w, h);
-    });
-};
-</script>
-
-</body>
-</html>
+      const cw = W / cols
