@@ -576,6 +576,43 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
  .cart-item { flex-wrap: wrap; }
  .cart-item-price { min-width: auto; text-align: left; width: 100%; }
 }
+
+/* TERMS PAGE */
+.terms-page{
+  display:none;position:fixed;inset:0;z-index:200;background:#08090a;
+  overflow-y:auto;padding:40px 20px 80px;
+}
+.terms-page.active{display:block}
+.terms-wrap{width:min(720px,100%);margin:0 auto}
+.terms-back{padding:11px 17px;background:transparent;border:1px solid var(--red-dark);color:var(--red);font-size:11px;letter-spacing:1px;margin-bottom:28px;transition:.3s}
+.terms-back:hover{background:var(--red);color:#08090a}
+.terms-title{font:600 28px Oswald;color:var(--red);margin:0 0 24px;letter-spacing:1px}
+.terms-body{font-size:13px;line-height:1.9;color:#b5bbc0;white-space:pre-wrap}
+.terms-body strong,.terms-body b{color:var(--white)}
+.terms-accept-box{
+  margin-top:40px;padding:20px;border:1px solid var(--red-dark);
+  background:linear-gradient(145deg,#1c1212,#0a0808);
+  display:flex;align-items:flex-start;gap:12px;cursor:pointer;
+}
+.terms-accept-box input{width:18px;height:18px;margin-top:2px;accent-color:var(--red);flex-shrink:0;cursor:pointer}
+.terms-accept-box span{font-size:13px;color:var(--white);line-height:1.5}
+.terms-accept-btn{
+  margin-top:20px;width:100%;padding:16px;background:var(--red);color:#08090a;
+  border:1px solid var(--red);font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:800;cursor:pointer;transition:.3s;
+}
+.terms-accept-btn:hover{background:transparent;color:var(--white);box-shadow:0 0 20px var(--red-glow)}
+.terms-accept-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+
+.agree-box{
+  margin-top:18px;display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;color:#a5abb0;line-height:1.6;cursor:pointer;
+}
+.agree-box input{width:16px;height:16px;margin-top:2px;accent-color:var(--red);flex-shrink:0;cursor:pointer}
+.agree-box a{color:var(--red);font-style:italic;text-decoration:underline;cursor:pointer}
+.agree-box a:hover{color:var(--white)}
+.agree-error{color:#d33;font-size:11px;margin-top:6px;display:none}
+
 </style>
 
 <script type="importmap">
@@ -704,6 +741,12 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
         <div class="form-error" id="errCity"></div>
       </div>
 
+      <div class="form-field" id="fieldCountry">
+        <label data-i18n="cart.country">COUNTRY</label>
+        <input type="text" id="inputCountry" placeholder="">
+        <div class="form-error" id="errCountry"></div>
+      </div>
+
       <div class="form-field" id="fieldIndex">
         <label data-i18n="cart.index">ZIP / INDEX</label>
         <input type="text" id="inputIndex" placeholder="">
@@ -736,7 +779,12 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
     </div>
     <div class="form-error" id="errPayment" style="margin-top:8px;"></div>
 
-    <button class="checkout-submit" onclick="submitOrder()" data-i18n="cart.submit">PLACE ORDER</button>
+    <label class="agree-box">
+      <input type="checkbox" id="agreeCheck" onchange="onAgreeChange()">
+      <span>Я согласен со всеми <a href="#" onclick="openTerms(event)">условиями пользования</a> и не отрицаю их</span>
+    </label>
+    <div class="agree-error" id="agreeError">Необходимо принять условия пользования</div>
+    <button class="checkout-submit" id="checkoutSubmitBtn" onclick="submitOrder()" data-i18n="cart.submit" disabled style="opacity:.45;cursor:not-allowed;">PLACE ORDER</button>
    </div>
   </div>
  </div>
@@ -855,6 +903,7 @@ const i18n = {
     'cart.deliveryTitle': 'DELIVERY DETAILS',
     'cart.fio': 'FULL NAME',
     'cart.city': 'CITY',
+    'cart.country': 'COUNTRY',
     'cart.index': 'ZIP / INDEX',
     'cart.address': 'DELIVERY ADDRESS / PICKUP POINT',
     'cart.phone': 'RECIPIENT PHONE',
@@ -865,6 +914,7 @@ const i18n = {
     'cart.submit': 'PLACE ORDER',
     'cart.remove': 'Remove',
     'err.name': 'Enter a valid full name (at least 2 words).',
+    'err.country': 'Please enter country.',
     'err.city': 'Enter a city.',
     'err.index': 'Enter a valid ZIP / index (at least 3 characters).',
     'err.address': 'Enter a delivery address (street, house, apt./branch).',
@@ -921,6 +971,7 @@ const i18n = {
     'cart.deliveryTitle': 'ДАННЫЕ ДОСТАВКИ',
     'cart.fio': 'ФИО',
     'cart.city': 'ГОРОД',
+    'cart.country': 'СТРАНА',
     'cart.index': 'ИНДЕКС',
     'cart.address': 'АДРЕС ДОСТАВКИ / ПВЗ',
     'cart.phone': 'ТЕЛЕФОН ПОЛУЧАТЕЛЯ',
@@ -931,6 +982,7 @@ const i18n = {
     'cart.submit': 'ОФОРМИТЬ ЗАКАЗ',
     'cart.remove': 'Удалить',
     'err.name': 'Введите корректное ФИО (минимум 2 слова).',
+    'err.country': 'Please enter country.',
     'err.city': 'Введите город.',
     'err.index': 'Введите корректный индекс (минимум 3 символа).',
     'err.address': 'Введите адрес доставки (улица, дом, кв./ПВЗ).',
@@ -1049,18 +1101,18 @@ const category1 = {
  name:"LAB REAGENT",
  nameEn:"LAB REAGENT",
  products:[
-  PL("Erdafitinib", "", "Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "Selective FGFR tyrosine kinase inhibitor. Removes the biological brake from growth plates, allowing bones to lengthen.", [{volume:"1g", price:"15.500₽"}]),
+  PL("Erdafitinib", "", "Селективный ингибитор тирозинкиназных рецепторов FGFR. Снимает биологический тормоз с зон роста, позволяя костям вытягиваться в длину.", "Selective FGFR tyrosine kinase inhibitor. Removes the biological brake from growth plates, allowing bones to lengthen.", [{volume:"1g", price:"14.500₽", deliveryIncluded:true}]),
   PL("Infigratinib", "", "Пероральный ингибитор рецепторов FGFR1-3. Альтернатива эрде для стимуляции линейного роста костей и работы с хондродисплазиями.", "Oral FGFR1-3 inhibitor. An alternative to erda for stimulating linear bone growth and working with chondrodysplasias.", [{volume:"1g", price:"18.000₽"}]),
   PL("WAY-316606", "", "Антагонист секретируемого белка SFRP1. Активирует Wnt-путь в фолликулах, что помогает бороться с облысением и стимулирует рост волос.", "SFRP1 antagonist. Activates the Wnt pathway in follicles, helping fight baldness and stimulating hair growth.", [{volume:"1g", price:"13.500₽"}]),
-  PL("TYRA-300", "", "Селективный ингибитор рецептора FGFR3. Точечно бьет по тормозу роста костей, давая линейный прирост и открывая зоны роста.", "Selective FGFR3 inhibitor. Precisely targets the bone growth brake, providing linear growth and opening growth plates.", [{volume:"1g", price:"40.000₽"}]),
+  PL("TYRA-300", "", "Селективный ингибитор рецептора FGFR3. Точечно бьет по тормозу роста костей, давая линейный прирост и открывая зоны роста.", "Selective FGFR3 inhibitor. Precisely targets the bone growth brake, providing linear growth and opening growth plates.", [{volume:"1g", price:"45.000₽"}]),
   PL("KY19382", "", "Активатор сигнального пути Wnt/β-catenin. Стимулирует регенерацию тканей, продлевает активность зон роста и помогает в борьбе с алопецией.", "Wnt/β-catenin pathway activator. Stimulates tissue regeneration, prolongs growth plate activity and helps fight alopecia.", [{volume:"1g", price:"25.500₽"}]),
-  PL("Odanacatib", "", "Ингибитор катепсина К. Блокирует разрушение костной ткани, что полезно для плотности костей и предотвращения остеопороза.", "Cathepsin K inhibitor. Blocks bone tissue destruction, useful for bone density and osteoporosis prevention.", [{volume:"1g", price:"35.000₽"}]),
-  PL("WAY-262611", "", "Соединение для лабораторных исследований. Используется в изучении сигнальных путей для потенциального усиления роста костей.", "Research compound. Used in studying signaling pathways for potential bone growth enhancement.", [{volume:"1g", price:"40.000₽"}]),
-  PL("SAG21k", "", "Агонист Smoothened. Активирует Hedgehog-путь, что в контексте луксмакса используется для стимуляции хондроцитов и роста хрящевой ткани.", "Smoothened agonist. Activates the Hedgehog pathway, used to stimulate chondrocytes and cartilage growth.", [{volume:"100mg", price:"45.000₽"}]),
-  PL("Vepugratinib", "", "Селективный ингибитор FGFR3. Более чистая альтернатива для тех, кто хочет вытянуться, сохраняя обмен веществ в норме.", "Selective FGFR3 inhibitor. A cleaner alternative for those who want to grow taller while keeping metabolism normal.", [{volume:"1g", price:"40.000₽"}]),
+  PL("Odanacatib", "", "Ингибитор катепсина К. Блокирует разрушение костной ткани, что полезно для плотности костей и предотвращения остеопороза.", "Cathepsin K inhibitor. Blocks bone tissue destruction, useful for bone density and osteoporosis prevention.", [{volume:"1g", price:"40.000₽"}]),
+  PL("WAY-262611", "", "Соединение для лабораторных исследований. Используется в изучении сигнальных путей для потенциального усиления роста костей.", "Research compound. Used in studying signaling pathways for potential bone growth enhancement.", [{volume:"1g", price:"45.000₽"}]),
+  PL("SAG21k", "", "Агонист Smoothened. Активирует Hedgehog-путь, что в контексте луксмакса используется для стимуляции хондроцитов и роста хрящевой ткани.", "Smoothened agonist. Activates the Hedgehog pathway, used to stimulate chondrocytes and cartilage growth.", [{volume:"100mg", price:"50.000₽"}]),
+  PL("Vepugratinib", "", "Селективный ингибитор FGFR3. Более чистая альтернатива для тех, кто хочет вытянуться, сохраняя обмен веществ в норме.", "Selective FGFR3 inhibitor. A cleaner alternative for those who want to grow taller while keeping metabolism normal.", [{volume:"1g", price:"45.000₽"}]),
   PL("Tyra200", "", "Селективный ингибитор FGFR3. Работает на удлинение костей путем снятия блокировки с рецепторов роста в хондроцитах.", "Selective FGFR3 inhibitor. Works on bone lengthening by unblocking growth receptors in chondrocytes.", [{volume:"1g", price:"45.000₽"}]),
   PL("RU58841", "", "Нестероидный антиандроген местного действия. Блокирует DHT в фолликулах, останавливая выпадение волос.", "Topical non-steroidal antiandrogen. Blocks DHT in follicles, stopping hair loss.", [{volume:"10g", price:"5000₽"}]),
-  PL("Minoxidil", "", "Вазодилататор для стимуляции роста волос. Улучшает кровоснабжение луковиц, продлевая фазу активного роста (анаген).", "Vasodilator for hair growth stimulation. Improves blood supply to follicles, prolonging the active growth phase (anagen).", [{volume:"500mg", price:"2500₽"}]),
+  PL("Minoxidil", "", "Вазодилататор для стимуляции роста волос. Улучшает кровоснабжение луковиц, продлевая фазу активного роста (анаген).", "Vasodilator for hair growth stimulation. Improves blood supply to follicles, prolonging the active growth phase (anagen).", [{volume:"500mg", price:"3000₽"}]),
   PL("Piperine Powder", "", "Порошок пиперина. Природный алкалоид, повышающий биодоступность других соединений за счет ингибирования ферментов печени и улучшения всасывания в ЖКТ. Используется в исследованиях по повышению эффективности пероральных препаратов.", "Piperine powder. A natural alkaloid that increases the bioavailability of other compounds by inhibiting liver enzymes and improving GI absorption. Used in research to enhance the efficacy of oral drugs.", [{volume:"200gr", price:"3000₽"}])
  ]
 };
@@ -1076,19 +1128,25 @@ const category2 = {
      ru: "капсульная форма эрдафитиниба — селективного ингибитора FGFR1-4. Блокирует патологическую активацию рецепторов фактора роста фибробластов, снимая биологический тормоз с зон роста и позволяя костной ткани удлиняться. Применяется в исследовательских протоколах по стимуляции линейного роста и работе с хондродисплазиями. В упаковке 28 таблеток по 4 мг.",
      en: "Tablet form of erdafitinib — a selective FGFR1-4 inhibitor. Blocks pathological activation of fibroblast growth factor receptors, removing the biological brake from growth plates and allowing bone tissue to lengthen. Used in research protocols for stimulating linear growth and working with chondrodysplasias. Pack of 28 tablets, 4 mg each."
    },
-   volumes:[{volume:" 60 pcs", price:"12.500₽"}]
+   volumes:[
+     {volume:"28 pcs", price:"12.000₽"},
+     {volume:"60 pcs", price:"12.500₽", note:"часто не в наличии"}
+   ]
   },
   {name:"Anastrozole", image:"", desc:{ru:"Ингибитор ароматазы. Блокирует превращение тестостерона в эстроген, чтобы тот не закрывал зоны роста раньше времени.", en:"Aromatase inhibitor. Blocks the conversion of testosterone to estrogen so it doesn't close growth plates prematurely."}, volumes:[
-      {volume:"80pills", price:"3500₽"}
+      {volume:"80pills", price:"3500₽"},
+      {volume:"160pills", price:"8000₽"}
   ]},
   {name:"Letrozole", image:"", desc:{ru:"Мощный ингибитор ароматазы. Используется для жесткого контроля эстрогена на курсе, чтобы держать зоны роста открытыми.", en:"Powerful aromatase inhibitor. Used for strict estrogen control to keep growth plates open."}, volumes:[
-      {volume:"80pills", price:"3500₽"}
+      {volume:"80pills", price:"3500₽"},
+      {volume:"160pills", price:"8000₽"}
   ]},
   {name:"Exemestane", image:"", desc:{ru:"Стероидный ингибитор ароматазы. Необратимо убивает фермент ароматазу, снижая уровень эстрогена и предотвращая гинекомастию.", en:"Steroidal aromatase inhibitor. Irreversibly destroys the aromatase enzyme, lowering estrogen and preventing gynecomastia."}, volumes:[
-      {volume:"80pills", price:"3500₽"}
+      {volume:"80pills", price:"3500₽"},
+      {volume:"160pills", price:"8000₽"}
   ]},
   {name:"Minoxidil", image:"", desc:{ru:"Пероральный вазодилататор. Системное расширение сосудов улучшает питание фолликулов, что используют для густоты волос и бороды.", en:"Oral vasodilator. Systemic vasodilation improves follicle nutrition, used for thicker hair and beard."}, volumes:[
-      {volume:"100pills", price:"2000₽"}
+      {volume:"100pills", price:"3000₽"}
   ]},
   {name:"Sevelamer", image:"", desc:{ru:"Фосфат-биндер. Связывает фосфор в кишечнике, защищая сосуды и почки от кальцификации при использовании ингибиторов FGFR.", en:"Phosphate binder. Binds phosphorus in the intestine, protecting vessels and kidneys from calcification when using FGFR inhibitors."}, volumes:[
       {volume:"100pills", price:"8000₽"}
@@ -1101,11 +1159,11 @@ const category3 = {
  nameEn:"PEPTIDE",
  products:[
   PL("AOD-9604", "", "Фрагмент гормона роста. Стимулирует липолиз (сжигание жира) и блокирует его накопление, помогая сделать лицо и тело суше.", "Growth hormone fragment. Stimulates lipolysis (fat burning) and blocks fat accumulation, helping make face and body leaner.", [{volume:"5vial of 5mg", price:"4500₽"}]),
-  PL("GHK-Cu", "", "Медный пептид. Ускоряет синтез коллагена и заживление, что улучшает качество кожи, уменьшает морщины и укрепляет волосы.", "Copper peptide. Accelerates collagen synthesis and healing, improving skin quality, reducing wrinkles and strengthening hair.", [{volume:"10 vial of 50mg", price:"5000₽"}]),
+  PL("GHK-Cu", "", "Медный пептид. Ускоряет синтез коллагена и заживление, что улучшает качество кожи, уменьшает морщины и укрепляет волосы.", "Copper peptide. Accelerates collagen synthesis and healing, improving skin quality, reducing wrinkles and strengthening hair.", [{volume:"10 vial of 100mg", price:"5500₽"}]),
   PL("Melanotan-II", "", "Аналог меланоцитстимулирующего гормона. Стимулирует выработку меланина, давая загар без солнца и повышая либидо.", "Melanocyte-stimulating hormone analog. Stimulates melanin production, giving a tan without sun and increasing libido.", [{volume:"10vial of 10mg", price:"15.000₽"}]),
   PL("Ipamorelin", "", "Агонист грелиновых рецепторов. Вызывает чистый выброс гормона роста без повышения кортизола, что полезно для роста и восстановления.", "Ghrelin receptor agonist. Causes a clean growth hormone release without raising cortisol, useful for growth and recovery.", [{volume:"10vial of 5mg", price:"12.500₽"}]),
   PL("HCG", "", "Хорионический гонадотропин. Имитирует ЛГ, стимулируя яички к выработке тестостерона, что помогает избежать атрофии на курсе.", "Human chorionic gonadotropin. Mimics LH, stimulating the testes to produce testosterone, helping avoid atrophy.", [{volume:"10vial of 1000UI", price:"5000₽"}]),
-  PL("Retatrutide", "", "Тройной агонист рецепторов. Мощнейший жиросжигатель, который уменьшает аппетит и ускоряет метаболизм для сухого тела.", "Triple receptor agonist. Powerful fat burner that reduces appetite and speeds up metabolism for a lean body.", [{volume:"1 vial of 30mg", price:"3000₽"}]),
+  PL("Retatrutide", "", "Тройной агонист рецепторов. Мощнейший жиросжигатель, который уменьшает аппетит и ускоряет метаболизм для сухого тела.", "Triple receptor agonist. Powerful fat burner that reduces appetite and speeds up metabolism for a lean body.", [{volume:"1 vial of 30mg", price:"4500₽"}]),
   PL("MOTS-c", "", "Синтетический пептид. Активирует AMPK, улучшая чувствительность к инсулину и физическую выносливость, помогая в жиросжигании.", "Synthetic peptide. Activates AMPK, improving insulin sensitivity and physical endurance, helping with fat burning.", [{volume:"1 vial of 10mg", price:"2000₽"}]),
   PL("PT-141", "", "Аналог гормона. Стимулирует ЦНС, повышая либидо и сексуальную активность без влияния на кровоток.", "Hormone analog. Stimulates the CNS, increasing libido and sexual activity without affecting blood flow.", [{volume:"1vial of 10mg", price:"нету в наличии"}]),
   PL("Epitalon", "", "Синтетический тетрапептид. Стимулирует теломеразу, замедляя клеточное старение и улучшая качество сна и кожи.", "Synthetic tetrapeptide. Stimulates telomerase, slowing cellular aging and improving sleep and skin quality.", [{volume:"1vial of 10mg", price:"2500₽"}]),
@@ -1363,9 +1421,64 @@ function clearFieldError(fieldId, errId){
   document.getElementById(errId).textContent = '';
 }
 
+
+let termsAccepted = false;
+
+function openTerms(e){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
+  const page = document.getElementById('termsPage');
+  if(!page){ alert('Страница условий не найдена'); return; }
+  page.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  const chk = document.getElementById('termsAcceptCheck');
+  const btn = document.getElementById('termsAcceptBtn');
+  if(chk){
+    chk.checked = termsAccepted;
+    if(btn) btn.disabled = !termsAccepted;
+  }
+}
+
+function closeTerms(){
+  document.getElementById('termsPage').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function onTermsAcceptChange(){
+  const chk = document.getElementById('termsAcceptCheck');
+  document.getElementById('termsAcceptBtn').disabled = !chk.checked;
+}
+
+function acceptTermsAndClose(){
+  termsAccepted = true;
+  const agree = document.getElementById('agreeCheck');
+  if(agree) agree.checked = true;
+  onAgreeChange();
+  closeTerms();
+}
+
+function onAgreeChange(){
+  const agree = document.getElementById('agreeCheck');
+  const btn = document.getElementById('checkoutSubmitBtn');
+  const err = document.getElementById('agreeError');
+  if(!agree || !btn) return;
+  if(agree.checked){
+    termsAccepted = true;
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+    if(err) err.style.display = 'none';
+  } else {
+    termsAccepted = false;
+    btn.disabled = true;
+    btn.style.opacity = '.45';
+    btn.style.cursor = 'not-allowed';
+  }
+}
+
 function submitOrder(){
   const name = document.getElementById('inputName').value.trim();
   const city = document.getElementById('inputCity').value.trim();
+  const country = document.getElementById('inputCountry').value.trim();
   const index = document.getElementById('inputIndex').value.trim();
   const address = document.getElementById('inputAddress').value.trim();
   const phone = document.getElementById('inputPhone').value.trim();
@@ -1382,6 +1495,11 @@ function submitOrder(){
     setFieldError('fieldCity','errCity',t('err.city'));
     ok = false;
   } else clearFieldError('fieldCity','errCity');
+
+  if(country.length < 2){
+    setFieldError('fieldCountry','errCountry',t('err.country'));
+    ok = false;
+  } else clearFieldError('fieldCountry','errCountry');
 
   if(index.length < 3){
     setFieldError('fieldIndex','errIndex',t('err.index'));
@@ -1413,28 +1531,39 @@ function submitOrder(){
   if(!ok) return;
   if(cart.length === 0) return;
 
+  const agree = document.getElementById('agreeCheck');
+  if(!agree || !agree.checked || !termsAccepted){
+    const err = document.getElementById('agreeError');
+    if(err) err.style.display = 'block';
+    return;
+  }
+
+  const total = cart.reduce((s,i)=>s + i.rub * i.qty, 0);
+  // silent min order 2000
+  if(total < 2000) return;
+
   const lines = [];
-  lines.push('🛒 ' + (currentLang === 'ru' ? 'НОВЫЙ ЗАКАЗ' : 'NEW ORDER'));
+  lines.push('🛒💀 ' + (currentLang === 'ru' ? 'НОВЫЙ ЗАКАЗ' : 'NEW ORDER') + ' 💉🔨');
   lines.push('');
-  lines.push((currentLang === 'ru' ? 'ФИО: ' : 'Full name: ') + name);
-  lines.push((currentLang === 'ru' ? 'Город: ' : 'City: ') + city);
-  lines.push((currentLang === 'ru' ? 'Индекс: ' : 'ZIP / Index: ') + index);
-  lines.push((currentLang === 'ru' ? 'Адрес доставки / ПВЗ: ' : 'Delivery address / Pickup point: ') + address);
-  lines.push((currentLang === 'ru' ? 'Телефон: ' : 'Phone: ') + phone);
-  lines.push((currentLang === 'ru' ? 'Email: ' : 'Email: ') + email);
+  lines.push('👤 ' + (currentLang === 'ru' ? 'ФИО: ' : 'Full name: ') + name);
+  lines.push('🏙 ' + (currentLang === 'ru' ? 'Город: ' : 'City: ') + city);
+  lines.push('🌍 ' + (currentLang === 'ru' ? 'Страна: ' : 'Country: ') + country);
+  lines.push('📮 ' + (currentLang === 'ru' ? 'Индекс: ' : 'ZIP / Index: ') + index);
+  lines.push('📍 ' + (currentLang === 'ru' ? 'Адрес доставки / ПВЗ: ' : 'Delivery address / Pickup point: ') + address);
+  lines.push('📞 ' + (currentLang === 'ru' ? 'Телефон: ' : 'Phone: ') + phone);
+  lines.push('📧 ' + (currentLang === 'ru' ? 'Email: ' : 'Email: ') + email);
   lines.push('');
-  lines.push((currentLang === 'ru' ? 'Способ оплаты: ' : 'Payment method: ') + (selectedPayment === 'bank' ? t('order.bank') : t('order.crypto')));
+  lines.push('💳 ' + (currentLang === 'ru' ? 'Способ оплаты: ' : 'Payment method: ') + (selectedPayment === 'bank' ? t('order.bank') : t('order.crypto')));
   lines.push('');
-  lines.push(currentLang === 'ru' ? 'ТОВАРЫ:' : 'ITEMS:');
+  lines.push('📦💀 ' + (currentLang === 'ru' ? 'ТОВАРЫ:' : 'ITEMS:') + ' 💉');
   cart.forEach(i => {
-    lines.push(`• ${i.name} — ${i.volume} × ${i.qty} — ${formatRub(i.rub * i.qty)}`);
+    lines.push(`• ${i.name} — ${i.volume} × ${i.qty} — ${formatRub(i.rub * i.qty)} 🔨`);
   });
   lines.push('');
-  const total = cart.reduce((s,i)=>s + i.rub * i.qty, 0);
-  lines.push((currentLang === 'ru' ? 'ИТОГО: ' : 'TOTAL: ') + formatRub(total));
+  lines.push('💰💀 ' + (currentLang === 'ru' ? 'ИТОГО: ' : 'TOTAL: ') + formatRub(total) + ' 💉🔨💀');
 
-  const text = encodeURIComponent(lines.join('\n'));
-  window.open('https://t.me/sorrowmachine?text=' + text, '_blank');
+  const textMsg = encodeURIComponent(lines.join('\n'));
+  window.open('https://t.me/sorrowmachine?text=' + textMsg, '_blank');
 }
 
 function enterShop(){
@@ -1669,6 +1798,7 @@ function renderVolumes(){
   const button=document.createElement("button");
   button.className="choice-btn";
   button.textContent=item.volume;
+  button.title = item.note || '';
   button.classList.toggle("active",index===currentVolume);
 
   button.onclick=()=>{
@@ -1684,8 +1814,14 @@ function renderVolumes(){
 function updatePrice(){
  const item=getVolumes()[currentVolume];
  const prefix = t('modal.pricePrefix');
- document.getElementById("priceDisplay").textContent=
-  item&&item.price?prefix+formatPrice(item.price):"";
+ let html = item&&item.price ? prefix + formatPrice(item.price) : "";
+ if(item && item.deliveryIncluded){
+   html += '<div style="color:#c0392b;font-size:12px;margin-top:8px;font-weight:700;">(в сумму включена доставка)</div>';
+ }
+ if(item && item.note){
+   html += '<div style="color:#c0392b;font-size:12px;margin-top:6px;">' + item.note + '</div>';
+ }
+ document.getElementById("priceDisplay").innerHTML = html;
 }
 
 function closeModal(){
@@ -1876,4 +2012,137 @@ window.init3D = function() {
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       const cols = 2, rows = 5;
-      const cw = W / cols
+            const cw = W / cols;
+      const ch = H / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = c * cw + cw * 0.5;
+          const y = r * ch + ch * 0.5;
+          ctx.beginPath();
+          ctx.ellipse(x, y, cw * 0.28, ch * 0.28, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#3a3a3a';
+          ctx.fill();
+          ctx.strokeStyle = '#555';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(x, y, cw * 0.18, ch * 0.18, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#222';
+          ctx.fill();
+        }
+      }
+      return new THREE.CanvasTexture(c);
+    }
+
+    const boxW = 3.2, boxH = 2.4, boxD = 1.4;
+    const geo = new THREE.BoxGeometry(boxW, boxH, boxD);
+    const mats = [
+      new THREE.MeshStandardMaterial({ map: makeSideTexture(), roughness: 0.45, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ map: makeSideTexture(), roughness: 0.45, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ map: makeTopTexture(), roughness: 0.4, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ map: makeTopTexture(), roughness: 0.4, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ map: makeFrontTexture(), roughness: 0.4, metalness: 0.05 }),
+      new THREE.MeshStandardMaterial({ map: makeBlisterTexture(), roughness: 0.5, metalness: 0.2 }),
+    ];
+    const box = new THREE.Mesh(geo, mats);
+    scene.add(box);
+
+    let isDragging = false, prevX = 0, prevY = 0;
+    let rotY = 0.4, rotX = 0.25;
+    box.rotation.set(rotX, rotY, 0);
+
+    container.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX, dy = e.clientY - prevY;
+      prevX = e.clientX; prevY = e.clientY;
+      rotY += dx * 0.01;
+      rotX += dy * 0.01;
+      rotX = Math.max(-1.2, Math.min(1.2, rotX));
+      box.rotation.set(rotX, rotY, 0);
+    });
+
+    function onResize() {
+      const w = container.clientWidth, h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isDragging) {
+        rotY += 0.003;
+        box.rotation.set(rotX, rotY, 0);
+      }
+      composer.render();
+    }
+    animate();
+};
+</script>
+
+<div class="terms-page" id="termsPage">
+  <div class="terms-wrap">
+    <button type="button" class="terms-back" onclick="closeTerms()">← НАЗАД</button>
+    <h1 class="terms-title">ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ И УСЛОВИЯ ПОКУПКИ</h1>
+    <div class="terms-body">Оформляя заказ, покупатель подтверждает, что полностью ознакомился с данными условиями и принимает указанные ниже риски.
+
+1. Ограничение ответственности магазина
+
+• Магазин не несёт ответственности за обстоятельства, находящиеся вне его фактического контроля.
+• Магазин не гарантирует точные сроки доставки.
+• Магазин не отвечает за действия третьих лиц, поставщиков, посредников, транспортных и почтовых служб в пределах, допускаемых законодательством.
+• Магазин не гарантирует отсутствие задержек, изменений условий поставки или иных непредвиденных обстоятельств.
+
+2. Риски поставщиков
+
+• Магазин может осуществлять закупки через сторонних поставщиков и посредников.
+• Покупатель понимает, что работа с третьими лицами связана с определёнными рисками.
+• В случае обмана, мошенничества, отказа от отправки товара или исчезновения поставщика магазин может оказаться не в состоянии вернуть полученные средства.
+• Если поставщик присвоил денежные средства или не выполнил обязательства, возврат покупателю может быть невозможен до фактического возмещения средств поставщиком.
+• Магазин не гарантирует компенсацию убытков, возникших из-за недобросовестных действий поставщиков, за исключением случаев, когда такая компенсация обязательна по закону.
+
+3. Утеря и задержка посылок
+
+• Магазин не гарантирует сохранность отправлений на всех этапах транспортировки.
+• За задержки, потерю или повреждение отправления ответственность определяется обстоятельствами и применимыми правилами перевозчика и законодательством.
+• Покупатель соглашается с тем, что сроки доставки могут изменяться без предварительного уведомления.
+
+4. Возврат денежных средств
+
+• Покупатель не может требовать отмены заказа только по причине изменения личных планов.
+• После передачи заказа поставщику возврат средств может быть ограничен фактически понесёнными расходами и условиями закупки.
+• Если поставщик обманул магазин, не вернул деньги или присвоил оплату, магазин может не иметь возможности немедленно или полностью компенсировать покупателю сумму заказа.
+• Магазин не обещает возврат средств в ситуациях, когда денежные средства не были возвращены поставщиком, однако рассматривает каждое обращение индивидуально.
+• Все обязательные по закону основания для возврата сохраняются.
+
+5. Возврат и обмен товаров
+
+• Возврат и обмен товаров не осуществляются по желанию покупателя, если для этого нет предусмотренного законом основания.
+• Товар с индивидуальными характеристиками, следами использования или повреждениями, возникшими по вине покупателя, рассматривается отдельно.
+• Претензии по качеству должны сопровождаться фотографиями или видеозаписью.
+
+6. Обязанности покупателя
+
+• Покупатель обязан указывать достоверные данные.
+• Покупатель самостоятельно проверяет характеристики товара перед оплатой.
+• Покупатель обязан сохранять подтверждение оплаты и переписку по заказу.
+
+7. Подтверждение согласия
+Оплачивая заказ, покупатель подтверждает, что понимает наличие рисков при работе магазина со сторонними поставщиками, возможные задержки, проблемы с доставкой и невозможность немедленного возмещения средств в отдельных ситуациях.
+
+Настоящее соглашение действует в части, не противоречащей обязательным нормам применимого законодательства.</div>
+
+    <label class="terms-accept-box">
+      <input type="checkbox" id="termsAcceptCheck" onchange="onTermsAcceptChange()">
+      <span>Я принимаю условия пользовательского соглашения и понимаю указанные риски</span>
+    </label>
+    <button type="button" class="terms-accept-btn" id="termsAcceptBtn" disabled onclick="acceptTermsAndClose()">ПРИНЯТЬ И ВЕРНУТЬСЯ</button>
+  </div>
+</div>
+
+</body>
+</html>
