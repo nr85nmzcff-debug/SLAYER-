@@ -1543,7 +1543,7 @@ function submitOrder(){
   if(total < 2000) return;
 
   const lines = [];
-  lines.push('🛒💀 ' + (currentLang === 'ru' ? 'НОВЫЙ ЗАКАЗ' : 'NEW ORDER') + ' 💉🔨');
+  lines.push('🛒 ' + (currentLang === 'ru' ? 'НОВЫЙ ЗАКАЗ' : 'NEW ORDER') + ' 📨 ');
   lines.push('');
   lines.push('👤 ' + (currentLang === 'ru' ? 'ФИО: ' : 'Full name: ') + name);
   lines.push('🏙 ' + (currentLang === 'ru' ? 'Город: ' : 'City: ') + city);
@@ -1555,12 +1555,12 @@ function submitOrder(){
   lines.push('');
   lines.push('💳 ' + (currentLang === 'ru' ? 'Способ оплаты: ' : 'Payment method: ') + (selectedPayment === 'bank' ? t('order.bank') : t('order.crypto')));
   lines.push('');
-  lines.push('📦💀 ' + (currentLang === 'ru' ? 'ТОВАРЫ:' : 'ITEMS:') + ' 💉');
+  lines.push('📦 ' + (currentLang === 'ru' ? 'ТОВАРЫ:' : 'ITEMS:') + ' 💊 ');
   cart.forEach(i => {
-    lines.push(`• ${i.name} — ${i.volume} × ${i.qty} — ${formatRub(i.rub * i.qty)} 🔨`);
+    lines.push(`• ${i.name} — ${i.volume} × ${i.qty} — ${formatRub(i.rub * i.qty)} `);
   });
   lines.push('');
-  lines.push('💰💀 ' + (currentLang === 'ru' ? 'ИТОГО: ' : 'TOTAL: ') + formatRub(total) + ' 💉🔨💀');
+  lines.push('💰 ' + (currentLang === 'ru' ? 'ИТОГО: ' : 'TOTAL: ') + formatRub(total) + ' 📨');
 
   const textMsg = encodeURIComponent(lines.join('\n'));
   window.open('https://t.me/sorrowmachine?text=' + textMsg, '_blank');
