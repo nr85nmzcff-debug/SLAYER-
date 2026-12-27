@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,11 +11,11 @@
  --bg:#08090a;
  --panel:#121518;
  --panel2:#1b2024;
- --red:#a63d3d;       
- --red-dark:#5c1a1a;  
+ --red:#a63d3d;
+ --red-dark:#5c1a1a;
  --red-glow:#a63d3d55;
  --white:#f4f5f6;
- --line:rgba(166, 61, 61, .3); 
+ --line:rgba(166, 61, 61, .3);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,sans-serif; position: relative; overflow-x: hidden;}
@@ -191,7 +190,7 @@ header{
 .product-card{
     padding:16px; background:var(--panel); border:1px solid var(--line);
     transition:.2s; display: flex; flex-direction: column; position: relative; overflow: hidden;
-    min-height: 160px; 
+    min-height: 160px;
 }
 .product-card::before, .product-card::after {
     content: ""; position: absolute; width: 60px; height: 60px;
@@ -614,6 +613,27 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 .agree-box a:hover{color:var(--white)}
 .agree-error{color:#d33;font-size:11px;margin-top:6px;display:none}
 
+/* SEARCH */
+.search-wrap{margin:18px auto 0; position:relative; max-width:640px;}
+.search-input{
+  width:100%; background:var(--panel); border:1px solid var(--line);
+  color:var(--white); padding:14px 16px; font:inherit; font-size:14px; outline:none;
+}
+.search-input:focus{border-color:var(--red); box-shadow:0 0 0 2px var(--red-glow);}
+.search-input::placeholder{color:#666;}
+.search-suggest{
+  display:none; position:absolute; left:0; right:0; top:100%; z-index:30;
+  background:#121518; border:1px solid var(--red-dark); border-top:0;
+  max-height:280px; overflow-y:auto;
+}
+.search-suggest.open{display:block;}
+.search-suggest-item{
+  padding:12px 16px; cursor:pointer; border-bottom:1px solid rgba(255,255,255,.05);
+  text-align:left; width:100%; background:transparent; color:var(--white); font-size:13px;
+}
+.search-suggest-item:hover,.search-suggest-item.active{background:#1c1212; color:var(--red);}
+.search-suggest-item small{display:block; color:#858d94; font-size:11px; margin-top:3px;}
+
 </style>
 
 <script type="importmap">
@@ -681,6 +701,10 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 
 <main class="container">
  <section id="categoriesSection">
+  <div class="search-wrap">
+    <input class="search-input" id="productSearch" type="search" placeholder="Поиск товара: Tirzepatide, Эрдафитиниб, BPC-157..." autocomplete="off" oninput="onProductSearch(this.value)" onfocus="onProductSearch(this.value)">
+    <div class="search-suggest" id="searchSuggest"></div>
+  </div>
   <div class="section-heading">
    <small data-i18n="cat.headingSmall">01 / CATALOG</small>
    <h2 data-i18n="cat.heading">OUR CATEGORIES</h2>
@@ -855,6 +879,7 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var
 <script>
 let currentLang = 'en';
 const RUB_TO_USD = 0.011;
+const USD_TO_RUB = 90;
 
 const i18n = {
   en: {
@@ -1087,6 +1112,7 @@ function applyLang(){
 
 function setLang(lang){
   currentLang = lang;
+  saveState();
   applyLang();
 }
 
@@ -1159,6 +1185,28 @@ const category3 = {
  name:"PEPTIDE",
  nameEn:"PEPTIDE",
  products:[
+  {
+      name: "Tirzepatide",
+      image: "",
+      desc: {
+        ru: "Тирзепатид — двойной агонист рецепторов GIP и GLP-1. Один из самых мощных пептидов для снижения веса и контроля аппетита. Поставляется во флаконах по 10 штук в упаковке. Доступен в диапазоне дозировок от 5 до 120 мг.",
+        en: "Tirzepatide — a dual GIP and GLP-1 receptor agonist. One of the most potent peptides for weight loss and appetite control. Supplied in vials, 10 per pack. Available in dosages from 5 to 120 mg."
+      },
+      volumes: [
+        {volume:"5mg*10vials", price:"7130₽"},
+        {volume:"10mg*10vials", price:"7940₽"},
+        {volume:"15mg*10vials", price:"10280₽"},
+        {volume:"20mg*10vials", price:"10730₽"},
+        {volume:"30mg*10vials", price:"12440₽"},
+        {volume:"40mg*10vials", price:"15140₽"},
+        {volume:"45mg*10vials", price:"16040₽"},
+        {volume:"50mg*10vials", price:"16490₽"},
+        {volume:"60mg*10vials", price:"17750₽"},
+        {volume:"90mg*10vials", price:"28910₽"},
+        {volume:"100mg*10vials", price:"29450₽"},
+        {volume:"120mg*10vials", price:"34760₽"}
+      ]
+    },
   PL("AOD-9604", "", "Фрагмент гормона роста. Стимулирует липолиз (сжигание жира) и блокирует его накопление, помогая сделать лицо и тело суше.", "Growth hormone fragment. Stimulates lipolysis (fat burning) and blocks fat accumulation, helping make face and body leaner.", [{volume:"5vial of 5mg", price:"4500₽"}]),
   PL("GHK-Cu", "", "Медный пептид. Ускоряет синтез коллагена и заживление, что улучшает качество кожи, уменьшает морщины и укрепляет волосы.", "Copper peptide. Accelerates collagen synthesis and healing, improving skin quality, reducing wrinkles and strengthening hair.", [{volume:"10 vial of 100mg", price:"5500₽"}]),
   PL("Melanotan-II", "", "Аналог меланоцитстимулирующего гормона. Стимулирует выработку меланина, давая загар без солнца и повышая либидо.", "Melanocyte-stimulating hormone analog. Stimulates melanin production, giving a tan without sun and increasing libido.", [{volume:"10vial of 10mg", price:"15.000₽"}]),
@@ -1292,6 +1340,7 @@ const category6 = {
 
 const categories=[category1, category2, category3, category4, category5, category6];
 
+
 let currentProduct=null;
 let currentForm=0;
 let currentVolume=0;
@@ -1299,6 +1348,63 @@ let previousScreen="category";
 
 let cart = [];
 let selectedPayment = null;
+let termsAccepted = false;
+
+const LS_CART = 'slayer_cart_v1';
+const LS_FORM = 'slayer_form_v1';
+
+function saveCart(){
+  try{ localStorage.setItem(LS_CART, JSON.stringify(cart)); }catch(e){}
+}
+function loadCart(){
+  try{
+    const c = localStorage.getItem(LS_CART);
+    if(c) cart = JSON.parse(c) || [];
+  }catch(e){ cart = []; }
+}
+function saveForm(){
+  try{
+    const f = {
+      name: document.getElementById('inputName')?.value || '',
+      city: document.getElementById('inputCity')?.value || '',
+      country: document.getElementById('inputCountry')?.value || '',
+      index: document.getElementById('inputIndex')?.value || '',
+      address: document.getElementById('inputAddress')?.value || '',
+      phone: document.getElementById('inputPhone')?.value || '',
+      email: document.getElementById('inputEmail')?.value || '',
+      payment: selectedPayment,
+      terms: termsAccepted
+    };
+    localStorage.setItem(LS_FORM, JSON.stringify(f));
+  }catch(e){}
+}
+function loadForm(){
+  try{
+    const f = JSON.parse(localStorage.getItem(LS_FORM) || '{}');
+    if(f.name && document.getElementById('inputName')) document.getElementById('inputName').value = f.name;
+    if(f.city && document.getElementById('inputCity')) document.getElementById('inputCity').value = f.city;
+    if(f.country && document.getElementById('inputCountry')) document.getElementById('inputCountry').value = f.country;
+    if(f.index && document.getElementById('inputIndex')) document.getElementById('inputIndex').value = f.index;
+    if(f.address && document.getElementById('inputAddress')) document.getElementById('inputAddress').value = f.address;
+    if(f.phone && document.getElementById('inputPhone')) document.getElementById('inputPhone').value = f.phone;
+    if(f.email && document.getElementById('inputEmail')) document.getElementById('inputEmail').value = f.email;
+    if(f.payment){
+      selectedPayment = f.payment;
+      updatePaymentButtons();
+    }
+    if(f.terms){
+      termsAccepted = true;
+      const agree = document.getElementById('agreeCheck');
+      if(agree){ agree.checked = true; onAgreeChange(); }
+    }
+  }catch(e){}
+}
+
+['inputName','inputCity','inputCountry','inputIndex','inputAddress','inputPhone','inputEmail'].forEach(function(id){
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id === id) saveForm();
+  });
+});
 
 function productDesc(product){
   if(product.desc) return product.desc[currentLang] || product.desc.ru || product.desc.en;
@@ -1330,6 +1436,7 @@ function addCurrentToCart(){
       qty: 1
     });
   }
+  saveCart();
   updateCartCount();
   closeModal();
   openCart();
@@ -1337,6 +1444,7 @@ function addCurrentToCart(){
 
 function removeFromCart(index){
   cart.splice(index,1);
+  saveCart();
   updateCartCount();
   renderCart();
 }
@@ -1347,6 +1455,7 @@ function changeQty(index, delta){
   if(cart[index].qty <= 0){
     cart.splice(index,1);
   }
+  saveCart();
   updateCartCount();
   renderCart();
 }
@@ -1412,6 +1521,7 @@ function setPayment(method){
   selectedPayment = method;
   updatePaymentButtons();
   document.getElementById('errPayment').textContent = '';
+  saveForm();
 }
 
 function updatePaymentButtons(){
@@ -1431,8 +1541,6 @@ function clearFieldError(fieldId, errId){
   document.getElementById(errId).textContent = '';
 }
 
-
-let termsAccepted = false;
 
 function openTerms(e){
   if(e){ e.preventDefault(); e.stopPropagation(); }
@@ -1463,6 +1571,7 @@ function acceptTermsAndClose(){
   const agree = document.getElementById('agreeCheck');
   if(agree) agree.checked = true;
   onAgreeChange();
+  saveForm();
   closeTerms();
 }
 
@@ -1483,6 +1592,7 @@ function onAgreeChange(){
     btn.style.opacity = '.45';
     btn.style.cursor = 'not-allowed';
   }
+  saveForm();
 }
 
 function submitOrder(){
@@ -1549,7 +1659,6 @@ function submitOrder(){
   }
 
   const total = cart.reduce((s,i)=>s + i.rub * i.qty, 0);
-  // silent min order 2000
   if(total < 2000) return;
 
   const lines = [];
@@ -1849,7 +1958,166 @@ document.addEventListener("keydown",function(event){
  }
 });
 
+/* ===== ПОИСК ===== */
+const PRODUCT_ALIASES = {
+  'Tirzepatide': ['Tirzepatide', 'Тирзепатид', 'Тирзепатид', 'Tirze'],
+  'Erdafitinib': ['Erdafitinib', 'Эрдафитиниб', 'Эрда'],
+  'Erdafitinib Tablets': ['Erdafitinib', 'Эрдафитиниб', 'Эрда капсулы'],
+  'Infigratinib': ['Infigratinib', 'Инфигратиниб'],
+  'WAY-316606': ['WAY-316606', 'WAY316606'],
+  'TYRA-300': ['TYRA-300', 'TYRA300', 'Tyra'],
+  'KY19382': ['KY19382', 'KY-19382'],
+  'Odanacatib': ['Odanacatib', 'Оданакатиб'],
+  'WAY-262611': ['WAY-262611', 'WAY262611'],
+  'SAG21k': ['SAG21k', 'SAG'],
+  'Vepugratinib': ['Vepugratinib', 'Вепугратиниб', 'LOXO-435'],
+  'Tyra200': ['Tyra200', 'Tyra-200'],
+  'RU58841': ['RU58841', 'RU-58841'],
+  'Minoxidil': ['Minoxidil', 'Миноксидил'],
+  'Piperine Powder': ['Piperine', 'Пиперин'],
+  'Anastrozole': ['Anastrozole', 'Анастрозол'],
+  'Letrozole': ['Letrozole', 'Летрозол'],
+  'Exemestane': ['Exemestane', 'Экземестан'],
+  'Sevelamer': ['Sevelamer', 'Севеламер'],
+  'AOD-9604': ['AOD-9604', 'AOD', 'АОД'],
+  'GHK-Cu': ['GHK-Cu', 'GHK', 'ГХК'],
+  'Melanotan-II': ['Melanotan', 'Меланотан', 'MT-2'],
+  'Ipamorelin': ['Ipamorelin', 'Ипаморелин'],
+  'HCG': ['HCG', 'ХГЧ'],
+  'Retatrutide': ['Retatrutide', 'Ретатрутид'],
+  'MOTS-c': ['MOTS-c', 'MOTS', 'МОТС'],
+  'PT-141': ['PT-141', 'Бремеланотид'],
+  'Epitalon': ['Epitalon', 'Эпиталон'],
+  'GHRP-2': ['GHRP-2', 'ГХРП-2'],
+  'GHRP-6': ['GHRP-6', 'ГХРП-6'],
+  'CJC-1295': ['CJC-1295', 'CJC'],
+  'Glow': ['Glow', 'Глоу'],
+  'TB-500': ['TB-500', 'TB500', 'ТБ-500'],
+  'BPC-157': ['BPC-157', 'BPC', 'БПЦ-157'],
+  'Oxandrolone': ['Oxandrolone', 'Оксандролон', 'Anavar'],
+  'Metandienone': ['Metandienone', 'Метандиенон', 'Dianabol'],
+  'Oxymetholone': ['Oxymetholone', 'Оксиметолон', 'Anadrol'],
+  'Stanozolol': ['Stanozolol', 'Станозолол', 'Winstrol'],
+  'Trenbolone Enanthate': ['Trenbolone', 'Тренболон'],
+  'Trenbolone Acetate': ['Trenbolone Acetate', 'Тренболон ацетат'],
+  'Trenbolone Hexa': ['Trenbolone Hexa', 'Тренболон гекса'],
+  'Tri-Tren': ['Tri-Tren', 'Три-Трен'],
+  'Testosterone Enanthate': ['Testosterone Enanthate', 'Тестостерон энантат'],
+  'Testosterone Acetate': ['Testosterone Acetate', 'Тестостерон ацетат'],
+  'Testosterone Cypionate': ['Testosterone Cypionate', 'Тестостерон ципионат'],
+  'Testosterone Phenylpropionate': ['Testosterone Phenylpropionate', 'Тестостерон фенилпропионат'],
+  'Testosterone Propionate': ['Testosterone Propionate', 'Тестостерон пропионат'],
+  'Sustanon': ['Sustanon', 'Сустанон'],
+  'Methyltrienolone': ['Methyltrienolone', 'Метилтриенолон'],
+  'Decanoate Phenylpropionate': ['Decanoate Phenylpropionate', 'Деканоат фенилпропионат'],
+  'Nandrolone Decanoate': ['Nandrolone Decanoate', 'Нандролон деканоат', 'Deca'],
+  'Oxymetholone (Inj)': ['Oxymetholone Inj', 'Оксиметолон инъекции'],
+  'Boldenone': ['Boldenone', 'Болденон'],
+  'Stanozolol (Inj)': ['Stanozolol Inj', 'Станозолол инъекции'],
+  'Masteron': ['Masteron', 'Мастерон'],
+  'Methenolone Enanthate': ['Methenolone', 'Примоболан', 'Primobolan'],
+  'Nandrolone Phenylpropionate': ['Nandrolone Phenylpropionate', 'НФП', 'NPP'],
+  'Metandienone (Inj)': ['Metandienone Inj', 'Метандиенон инъекции'],
+  'Tretinoin': ['Tretinoin', 'Третиноин'],
+  'Bacteriostatic Water': ['Bacteriostatic Water', 'Бактериостатическая вода', 'Вода'],
+  'Azelaic Gel': ['Azelaic', 'Азелаиновая'],
+  'Hydrocortisone': ['Hydrocortisone', 'Гидрокортизон'],
+  'Инсулиновые шприцы': ['Шприцы', 'Инсулиновые шприцы'],
+  'Minoxidil Whey': ['Minoxidil Whey', 'Миноксидил сыворотка'],
+  'RU58841 Whey': ['RU58841 Whey', 'RU58841 сыворотка'],
+  'PP405 Whey': ['PP405', 'PP405 сыворотка'],
+  'JW0061': ['JW0061'],
+  'Molecule Plus': ['Molecule Plus'],
+  'Molecule Premium': ['Molecule Premium'],
+  'Molecule Ultra': ['Molecule Ultra'],
+  'Molecule Plus Premium': ['Molecule Plus Premium'],
+  'Mineral Balance': ['Mineral Balance'],
+  'Surpressa': ['Surpressa'],
+  'Amelan': ['Amelan'],
+  'Slim complex': ['Slim complex'],
+  'Swaxp pro': ['Swaxp pro'],
+  'Swaxp neo': ['Swaxp neo'],
+  'Ozempic': ['Ozempic', 'Оземпик']
+};
+
+function buildSearchIndex(){
+  const list = [];
+  categories.forEach((cat, ci) => {
+    const addProducts = (products, branchName) => {
+      products.forEach((prod, pi) => {
+        const aliases = PRODUCT_ALIASES[prod.name] || [];
+        const keys = [prod.name, ...aliases].map(s => String(s).toLowerCase());
+        list.push({
+          prod,
+          catIndex: ci,
+          branchName: branchName || null,
+          catName: cat.name,
+          keys,
+          label: prod.name
+        });
+      });
+    };
+    if(cat.products) addProducts(cat.products);
+    if(cat.branches) cat.branches.forEach(br => addProducts(br.products, br.name));
+  });
+  return list;
+}
+let searchIndex = null;
+
+function onProductSearch(q){
+  const box = document.getElementById('searchSuggest');
+  if(!box) return;
+  q = (q || '').trim().toLowerCase();
+  if(!searchIndex) searchIndex = buildSearchIndex();
+  if(q.length < 1){
+    box.classList.remove('open');
+    box.innerHTML = '';
+    return;
+  }
+  const hits = searchIndex.filter(item => item.keys.some(k => k.includes(q))).slice(0, 12);
+  if(!hits.length){
+    box.innerHTML = '<div class="search-suggest-item">Ничего не найдено</div>';
+    box.classList.add('open');
+    return;
+  }
+  box.innerHTML = hits.map((h, i) =>
+    `<button type="button" class="search-suggest-item" onclick="openSearchHit(${h.catIndex}, '${(h.branchName||'').replace(/'/g,"\\'")}', '${h.prod.name.replace(/'/g,"\\'")}')">${h.label}<small>${h.catName}${h.branchName?' / '+h.branchName:''}</small></button>`
+  ).join('');
+  box.classList.add('open');
+}
+
+function openSearchHit(catIndex, branchName, prodName){
+  const box = document.getElementById('searchSuggest');
+  if(box){ box.classList.remove('open'); box.innerHTML=''; }
+  const inp = document.getElementById('productSearch');
+  if(inp) inp.value = prodName;
+  openCategory(catIndex);
+  setTimeout(() => {
+    const cat = categories[catIndex];
+    let products = cat.products;
+    if(branchName && cat.branches){
+      const br = cat.branches.find(b => b.name === branchName);
+      if(br) products = br.products;
+    }
+    const prod = products.find(p => p.name === prodName);
+    if(prod) openProduct(prod);
+  }, 60);
+}
+
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('.search-wrap');
+  if(wrap && !wrap.contains(e.target)){
+    const box = document.getElementById('searchSuggest');
+    if(box) box.classList.remove('open');
+  }
+});
+
+function saveState(){ saveCart(); saveForm(); }
+
+loadCart();
 applyLang();
+loadForm();
+updateCartCount();
 
 </script>
 
@@ -2022,7 +2290,7 @@ window.init3D = function() {
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       const cols = 2, rows = 5;
-            const cw = W / cols;
+      const cw = W / cols;
       const ch = H / rows;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -2156,4 +2424,3 @@ window.init3D = function() {
 
 </body>
 </html>
-```
